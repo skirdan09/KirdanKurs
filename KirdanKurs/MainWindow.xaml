@@ -78,7 +78,7 @@
                     <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,20">
                         <StackPanel>
                             <TextBlock x:Name="TxtWelcome" Text="Добро пожаловать!" FontSize="20" FontWeight="SemiBold" Foreground="#6D2331"/>
-                            <TextBlock Text="Здесь вы можете вести учет посещаемости и успеваемости студентов." Foreground="#666" Margin="0,5,0,0"/>
+                            <TextBlock x:Name="TxtSubWelcome" Text="Здесь вы можете вести учет посещаемости и успеваемости студентов." Foreground="#666" Margin="0,5,0,0"/>
                         </StackPanel>
                     </Border>
 

@@ -12,7 +12,6 @@
             </Border.Effect>
 
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,10"/>
                 <TextBlock Text="Добро пожаловать" FontSize="28" FontWeight="Bold" Foreground="#6D2331" HorizontalAlignment="Center"/>
                 <TextBlock Text="Войдите в систему учета" FontSize="14" Foreground="#888" HorizontalAlignment="Center" Margin="0,5,0,30"/>
 
@@ -30,7 +29,7 @@
 
                 <StackPanel x:Name="GroupPanel" Visibility="Collapsed" Margin="0,0,0,15">
                     <TextBlock Text="Ваша группа" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                    <ComboBox x:Name="CmbGroup" Height="40" FontSize="15" VerticalContentAlignment="Center" DisplayMemberPath="Name"/>
+                    <ComboBox x:Name="CmbGroup" Height="40" FontSize="15" VerticalContentAlignment="Center" IsEditable="True" />
                 </StackPanel>
 
                 <Button Content="Войти / Зарегистрироваться" Height="45" 

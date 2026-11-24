@@ -30,11 +30,18 @@ namespace AttendanceApp
             string login = TxtLogin.Text.Trim();
             string password = TxtPassword.Password.Trim();
             string role = (CmbRole.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Студент";
-            string groupName = (CmbGroup.SelectedItem as Group)?.Name ?? "Не выбрана";
+
+            string groupName = CmbGroup.Text.Trim();
 
             if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
             {
                 MessageBox.Show("Заполните логин и пароль!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (role == "Студент" && string.IsNullOrEmpty(groupName))
+            {
+                MessageBox.Show("Укажите вашу группу!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 

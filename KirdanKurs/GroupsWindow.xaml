@@ -3,16 +3,63 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Группы" Height="600" Width="800"
         WindowStartupLocation="CenterOwner" Background="#FAF6F7" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="#6D2331"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="10,0,0,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#8A2F41"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <TextBlock Text="Группы" FontSize="24" FontWeight="Bold" Foreground="#6D2331" Margin="0,0,0,15"/>
+
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Группы" FontSize="24" FontWeight="Bold" Foreground="#6D2331" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="AddBtn" Content="Добавить" Style="{StaticResource ActionButton}" Margin="0" Click="AddBtn_Click"/>
+                <Button x:Name="SaveBtn" Content="Сохранить изменения" Style="{StaticResource ActionButton}" Click="SaveBtn_Click"/>
+            </StackPanel>
+        </Grid>
+
         <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="15">
-            <DataGrid x:Name="GroupsDataGrid" AutoGenerateColumns="False" Background="Transparent" BorderThickness="0" RowHeaderWidth="0" IsReadOnly="True">
+            <Border.Effect>
+                <DropShadowEffect Color="#20000000" BlurRadius="10" ShadowDepth="2"/>
+            </Border.Effect>
+
+            <DataGrid x:Name="GroupsDataGrid" AutoGenerateColumns="False" HeadersVisibility="Column" 
+                      Background="Transparent" BorderThickness="0" GridLinesVisibility="Horizontal" 
+                      HorizontalGridLinesBrush="#F0F0F0" RowHeaderWidth="0" CanUserAddRows="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Название группы" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTemplateColumn Header="Действия" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Удалить" Background="Transparent" Foreground="#8A2F41" BorderThickness="0" Cursor="Hand" Click="DeleteBtn_Click"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
         </Border>

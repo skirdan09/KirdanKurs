@@ -26,7 +26,8 @@ namespace AttendanceApp
 
             if (Database.CurrentUser.Role == "Студент")
             {
-                TxtWelcome.Text = $"Добро пожаловать, Студент ({Database.CurrentUser.Login})!";
+                TxtWelcome.Text = $"Добро пожаловать, Студент {Database.CurrentUser.Login} (Группа: {Database.CurrentUser.GroupName})";
+                TxtSubWelcome.Text = "Здесь вы можете просматривать свою успеваемость и расписание.";
 
                 BtnDisciplines.Visibility = Visibility.Collapsed;
                 BtnReports.Visibility = Visibility.Collapsed;
@@ -57,7 +58,8 @@ namespace AttendanceApp
             }
             else
             {
-                TxtWelcome.Text = $"Добро пожаловать, Преподаватель ({Database.CurrentUser.Login})!";
+                TxtWelcome.Text = $"Добро пожаловать, Преподаватель {Database.CurrentUser.Login}";
+                TxtSubWelcome.Text = "Здесь вы можете вести учет посещаемости и успеваемости студентов.";
                 TxtTeacherName.Text = $"Преподаватель: {Database.CurrentUser.Login}";
 
                 StudentChart.Visibility = Visibility.Collapsed;

@@ -13,12 +13,15 @@ namespace AttendanceApp
 
         static Database()
         {
-            Groups.Add(new Group { Id = 1, Name = "ЗПК1" });
-            Groups.Add(new Group { Id = 2, Name = "ЗПК2" });
-            Groups.Add(new Group { Id = 3, Name = "1СА1" });
-            Groups.Add(new Group { Id = 4, Name = "3ИС1" });
-            Groups.Add(new Group { Id = 5, Name = "3СА1" });
-            Groups.Add(new Group { Id = 6, Name = "3СА3" });
+            Groups.Add(new Group { Id = 1, Name = "3ПК1" });
+            Groups.Add(new Group { Id = 2, Name = "3ПК2" });
+            Groups.Add(new Group { Id = 3, Name = "3СА1" });
+            Groups.Add(new Group { Id = 4, Name = "3СА3" });
+            Groups.Add(new Group { Id = 5, Name = "3ВБ1" });
+            Groups.Add(new Group { Id = 6, Name = "3ВБ3" });
+            Groups.Add(new Group { Id = 7, Name = "1ПК1" });
+            Groups.Add(new Group { Id = 8, Name = "1БУ1" });
+            Groups.Add(new Group { Id = 9, Name = "2БД1" });
 
             Disciplines.Add(new Discipline { Id = 1, Code = "ОП.01", Name = "Экономика организации", Category = "Общепрофессиональные", Teacher = "Иванова А.П.", Hours = 120 });
             Disciplines.Add(new Discipline { Id = 2, Code = "ОП.02", Name = "Статистика", Category = "Общепрофессиональные", Teacher = "Петров С.И.", Hours = 90 });
@@ -52,6 +55,19 @@ namespace AttendanceApp
         {
             Students.Remove(student);
         }
+
+        public static List<Group> GetGroups() => Groups;
+
+        public static void AddGroup(Group group)
+        {
+            group.Id = Groups.Count > 0 ? Groups.Max(g => g.Id) + 1 : 1;
+            Groups.Add(group);
+        }
+
+        public static void DeleteGroup(Group group)
+        {
+            Groups.Remove(group);
+        }
     }
 
     public class User
@@ -66,6 +82,11 @@ namespace AttendanceApp
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
+
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 
     public class Student
