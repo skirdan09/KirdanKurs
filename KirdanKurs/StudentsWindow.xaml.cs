@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System;
+using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace AttendanceApp
@@ -8,33 +10,40 @@ namespace AttendanceApp
         public StudentsWindow()
         {
             InitializeComponent();
-            LoadData();
+            CmbGroupFilter.ItemsSource = DatabaseFacade.Instance.GetGroups();
+            if (CmbGroupFilter.Items.Count > 0) CmbGroupFilter.SelectedIndex = 0;
         }
 
-        private void LoadData()
+        private void CmbGroupFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            StudentsDataGrid.ItemsSource = null;
-            StudentsDataGrid.ItemsSource = Database.GetStudents();
+            if (CmbGroupFilter.SelectedItem is Group selectedGroup)
+            {
+                StudentsDataGrid.ItemsSource = DatabaseFacade.Instance.GetStudents().Where(s => s.GroupId == selectedGroup.Id).ToList();
+            }
+            else
+            {
+                StudentsDataGrid.ItemsSource = DatabaseFacade.Instance.GetStudents();
+            }
         }
 
         private void AddBtn_Click(object sender, RoutedEventArgs e)
         {
- 
-            var newStudent = new Student { FullName = "Новый студент", GroupId = 1 };
-            Database.AddStudent(newStudent);
-            LoadData();
-        }
-
-        private void DeleteBtn_Click(object sender, RoutedEventArgs e)
-        {
-            var btn = sender as Button;
-            if (btn?.DataContext is Student student)
+            try
             {
-                if (MessageBox.Show($"Удалить студента {student.FullName}?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                if (CmbGroupFilter.SelectedItem is Group selectedGroup)
                 {
-                    Database.DeleteStudent(student);
-                    LoadData();
+                    var newStudent = new Student { FullName = "Новый студент", GroupId = selectedGroup.Id };
+                    DatabaseFacade.Instance.AddStudent(newStudent);
+                    CmbGroupFilter_SelectionChanged(CmbGroupFilter, null!);
                 }
+                else
+                {
+                    MessageBox.Show("Выберите группу для добавления студента!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при добавлении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

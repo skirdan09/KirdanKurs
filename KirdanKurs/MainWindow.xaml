@@ -47,10 +47,10 @@
                 <Button x:Name="BtnStudents" Content="Студенты" Click="BtnStudents_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
                 <Button x:Name="BtnGroups" Content="Группы" Click="BtnGroups_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
                 <Button x:Name="BtnDisciplines" Content="Дисциплины" Click="BtnDisciplines_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
-                <Button Content="Посещаемость" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
+                <Button x:Name="BtnAttendance" Content="Посещаемость" Click="BtnAttendance_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
                 <Button Content="Успеваемость" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
                 <Button x:Name="BtnReports" Content="Отчеты" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
-                <Button x:Name="BtnSettings" Content="Настройки" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
+                <Button x:Name="BtnSettings" Content="Настройки" Click="BtnSettings_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
             </StackPanel>
         </Border>
 
@@ -178,7 +178,7 @@
                     <StackPanel x:Name="TeacherQuickActions">
                         <TextBlock Text="Быстрые действия" FontSize="16" FontWeight="SemiBold" Foreground="#333" Margin="0,0,0,10"/>
                         <UniformGrid Columns="3" Margin="0,0,0,20">
-                            <Button Content="Отметить посещаемость" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="0,0,10,0" Cursor="Hand" FontWeight="SemiBold"/>
+                            <Button Content="Отметить посещаемость" Click="BtnAttendance_Click" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="0,0,10,0" Cursor="Hand" FontWeight="SemiBold"/>
                             <Button Content="Выставить оценки" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="5,0" Cursor="Hand" FontWeight="SemiBold"/>
                             <Button Content="Сформировать отчет" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="10,0,0,0" Cursor="Hand" FontWeight="SemiBold"/>
                         </UniformGrid>
@@ -189,17 +189,12 @@
                         <UniformGrid Columns="3" Margin="0,0,0,20">
                             <Button Content="Мои оценки" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="0,0,10,0" Cursor="Hand" FontWeight="SemiBold"/>
                             <Button Content="Мое расписание" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="5,0" Cursor="Hand" FontWeight="SemiBold"/>
-                            <Button Content="Моя посещаемость" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="10,0,0,0" Cursor="Hand" FontWeight="SemiBold"/>
+                            <Button Content="Моя посещаемость" Click="BtnAttendance_Click" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="10,0,0,0" Cursor="Hand" FontWeight="SemiBold"/>
                         </UniformGrid>
                     </StackPanel>
 
                     <Grid x:Name="TeacherBottomPanel" Margin="0,0,0,20">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="1*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="15" Margin="0,0,15,0">
+                        <Border Background="White" CornerRadius="8" Padding="15">
                             <StackPanel>
                                 <TextBlock Text="Успеваемость студентов" FontSize="16" FontWeight="SemiBold" Foreground="#333" Margin="0,0,0,10"/>
                                 <TabControl Background="Transparent" BorderThickness="0">
@@ -222,26 +217,6 @@
                                         </DataGrid>
                                     </TabItem>
                                 </TabControl>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Grid.Column="1" Background="#6D2331" CornerRadius="8" Padding="20">
-                            <StackPanel>
-                                <TextBlock Text="Расписание на сегодня" FontSize="16" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,15"/>
-                                <Border Background="#8A2F41" CornerRadius="6" Padding="10" Margin="0,0,0,10">
-                                    <StackPanel>
-                                        <TextBlock Text="14:30 - 16:00" Foreground="#E5D5D8" FontSize="12"/>
-                                        <TextBlock Text="МДК.01.01 Разработка ПО" Foreground="White" FontWeight="Bold"/>
-                                        <TextBlock Text="ЗПК-1 | Каб. 204" Foreground="#E5D5D8" FontSize="12"/>
-                                    </StackPanel>
-                                </Border>
-                                <Border Background="#8A2F41" CornerRadius="6" Padding="10">
-                                    <StackPanel>
-                                        <TextBlock Text="16:10 - 17:40" Foreground="#E5D5D8" FontSize="12"/>
-                                        <TextBlock Text="ОП.04 Базы данных" Foreground="White" FontWeight="Bold"/>
-                                        <TextBlock Text="ЗПК-2 | Каб. 301" Foreground="#E5D5D8" FontSize="12"/>
-                                    </StackPanel>
-                                </Border>
                             </StackPanel>
                         </Border>
                     </Grid>
