@@ -48,7 +48,7 @@
                 <Button x:Name="BtnGroups" Content="Группы" Click="BtnGroups_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
                 <Button x:Name="BtnDisciplines" Content="Дисциплины" Click="BtnDisciplines_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
                 <Button x:Name="BtnAttendance" Content="Посещаемость" Click="BtnAttendance_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
-                <Button Content="Успеваемость" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
+                <Button x:Name="BtnGrades" Content="Успеваемость" Click="BtnGrades_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
                 <Button x:Name="BtnReports" Content="Отчеты" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
                 <Button x:Name="BtnSettings" Content="Настройки" Click="BtnSettings_Click" Background="Transparent" Foreground="White" BorderThickness="0" Height="45" Margin="10,0" HorizontalContentAlignment="Left" Padding="20,0" Cursor="Hand"/>
             </StackPanel>
@@ -179,7 +179,7 @@
                         <TextBlock Text="Быстрые действия" FontSize="16" FontWeight="SemiBold" Foreground="#333" Margin="0,0,0,10"/>
                         <UniformGrid Columns="3" Margin="0,0,0,20">
                             <Button Content="Отметить посещаемость" Click="BtnAttendance_Click" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="0,0,10,0" Cursor="Hand" FontWeight="SemiBold"/>
-                            <Button Content="Выставить оценки" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="5,0" Cursor="Hand" FontWeight="SemiBold"/>
+                            <Button Content="Выставить оценки" Click="BtnGrades_Click" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="5,0" Cursor="Hand" FontWeight="SemiBold"/>
                             <Button Content="Сформировать отчет" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="10,0,0,0" Cursor="Hand" FontWeight="SemiBold"/>
                         </UniformGrid>
                     </StackPanel>
@@ -187,7 +187,7 @@
                     <StackPanel x:Name="StudentQuickActions" Visibility="Collapsed">
                         <TextBlock Text="Мои сервисы" FontSize="16" FontWeight="SemiBold" Foreground="#333" Margin="0,0,0,10"/>
                         <UniformGrid Columns="3" Margin="0,0,0,20">
-                            <Button Content="Мои оценки" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="0,0,10,0" Cursor="Hand" FontWeight="SemiBold"/>
+                            <Button Content="Мои оценки" Click="BtnGrades_Click" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="0,0,10,0" Cursor="Hand" FontWeight="SemiBold"/>
                             <Button Content="Мое расписание" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="5,0" Cursor="Hand" FontWeight="SemiBold"/>
                             <Button Content="Моя посещаемость" Click="BtnAttendance_Click" Background="White" Foreground="#6D2331" BorderThickness="1" BorderBrush="#E5D5D8" Padding="15,15" Margin="10,0,0,0" Cursor="Hand" FontWeight="SemiBold"/>
                         </UniformGrid>

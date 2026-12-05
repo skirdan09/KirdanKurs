@@ -1,24 +1,83 @@
 ﻿using System;
 using System.Linq;
 using System.Windows;
+using Microsoft.Win32;
 
 namespace AttendanceApp
 {
     /// <summary>
-    /// Логика взаимодействия для окна настроек.
+    /// Логика взаимодействия для окна настроек
     /// </summary>
     public partial class SettingsWindow : Window
     {
+        private bool _isPasswordVisible = true;
+        private string _realPassword = string.Empty;
+
         /// <summary>
-        /// Инициализирует окно настроек.
+        /// Инициализирует окно настроек, загружает данные пользователя и настраивает видимость вкладок
         /// </summary>
         public SettingsWindow()
         {
             InitializeComponent();
+            LoadCurrentUserInfo();
+            ApplyRoleRules();
         }
 
         /// <summary>
-        /// Проверяет и меняет пароль текущего пользователя.
+        /// Скрывает вкладку "База данных" для студентов
+        /// </summary>
+        private void ApplyRoleRules()
+        {
+            if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role == "Студент")
+            {
+                DbTab.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        /// <summary>
+        /// Загружает логин и пароль текущего пользователя в поля окна
+        /// </summary>
+        private void LoadCurrentUserInfo()
+        {
+            if (DatabaseFacade.Instance.CurrentUser != null)
+            {
+                TxtCurrentLogin.Text = DatabaseFacade.Instance.CurrentUser.Login;
+
+                var user = DatabaseFacade.Instance.GetUsers().FirstOrDefault(u => u.Login == DatabaseFacade.Instance.CurrentUser.Login);
+                if (user != null)
+                {
+                    _realPassword = user.Password;
+                }
+                else
+                {
+                    _realPassword = DatabaseFacade.Instance.CurrentUser.Password;
+                }
+
+                _isPasswordVisible = true;
+                TxtCurrentPassword.Text = _realPassword;
+                TxtCurrentPassword.FontFamily = new System.Windows.Media.FontFamily("Segoe UI");
+            }
+        }
+
+        /// <summary>
+        /// Переключает видимость пароля
+        /// </summary>
+        private void ToggleCurrentPassword_Click(object sender, RoutedEventArgs e)
+        {
+            _isPasswordVisible = !_isPasswordVisible;
+
+            if (_isPasswordVisible)
+            {
+                TxtCurrentPassword.Text = _realPassword;
+            }
+            else
+            {
+                TxtCurrentPassword.Text = new string('*', _realPassword.Length);
+            }
+        }
+
+        /// <summary>
+        /// Проверяет корректность нового пароля и сохраняет его
         /// </summary>
         private void ChangePassword_Click(object sender, RoutedEventArgs e)
         {
@@ -52,6 +111,14 @@ namespace AttendanceApp
                     if (user != null)
                     {
                         user.Password = newPass;
+                        currentUser.Password = newPass;
+                        _realPassword = newPass;
+
+                        if (_isPasswordVisible)
+                            TxtCurrentPassword.Text = _realPassword;
+                        else
+                            TxtCurrentPassword.Text = new string('*', _realPassword.Length);
+
                         MessageBox.Show("Пароль успешно изменен!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                         TxtNewPassword.Clear();
                         TxtConfirmPassword.Clear();
@@ -65,7 +132,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Очищает базу данных с подтверждением.
+        /// Очищает все данные после подтверждения
         /// </summary>
         private void ClearDb_Click(object sender, RoutedEventArgs e)
         {
@@ -87,6 +154,33 @@ namespace AttendanceApp
                 catch (Exception ex)
                 {
                     MessageBox.Show($"Ошибка при очистке: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Загружает данные из выбранного JSON-файла и перезапускает приложение
+        /// </summary>
+        private void LoadDb_Click(object sender, RoutedEventArgs e)
+        {
+            var openFileDialog = new OpenFileDialog
+            {
+                Filter = "JSON файлы (*.json)|*.json|Все файлы (*.*)|*.*",
+                Title = "Выберите файл базы данных"
+            };
+
+            if (openFileDialog.ShowDialog() == true)
+            {
+                try
+                {
+                    DatabaseFacade.Instance.LoadStateFromFile(openFileDialog.FileName);
+                    MessageBox.Show("База данных успешно загружена! Приложение будет перезапущено.", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                    System.Diagnostics.Process.Start(Application.ResourceAssembly.Location);
+                    Application.Current.Shutdown();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при загрузке: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }

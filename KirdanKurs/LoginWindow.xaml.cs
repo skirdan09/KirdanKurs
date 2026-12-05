@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -6,21 +7,67 @@ using System.Windows.Controls;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Логика взаимодействия для окна авторизации.
+    /// Логика взаимодействия для окна авторизации
     /// </summary>
     public partial class LoginWindow : Window
     {
+        private readonly string _rememberFile = "remember.txt";
+
         /// <summary>
-        /// Инициализирует окно авторизации и загружает список групп.
+        /// Инициализирует окно авторизации и загружает сохраненный логин
         /// </summary>
         public LoginWindow()
         {
             InitializeComponent();
             CmbGroup.ItemsSource = DatabaseFacade.Instance.GetGroups();
+            LoadRememberedLogin();
         }
 
         /// <summary>
-        /// Показывает или скрывает выбор группы в зависимости от роли.
+        /// Загружает сохраненные логин и пароль из файла
+        /// </summary>
+        private void LoadRememberedLogin()
+        {
+            if (File.Exists(_rememberFile))
+            {
+                try
+                {
+                    string[] lines = File.ReadAllLines(_rememberFile);
+                    if (lines.Length > 0) TxtLogin.Text = lines[0];
+                    if (lines.Length > 1)
+                    {
+                        TxtPassword.Password = lines[1];
+                        TxtPasswordVisible.Text = lines[1];
+                    }
+                    ChkRememberMe.IsChecked = true;
+                }
+                catch { }
+            }
+        }
+
+        /// <summary>
+        /// Переключает видимость пароля (показывает или скрывает символы)
+        /// </summary>
+        private void BtnTogglePassword_Click(object sender, RoutedEventArgs e)
+        {
+            if (TxtPassword.Visibility == Visibility.Visible)
+            {
+                TxtPasswordVisible.Text = TxtPassword.Password;
+                TxtPassword.Visibility = Visibility.Collapsed;
+                TxtPasswordVisible.Visibility = Visibility.Visible;
+                BtnTogglePassword.Content = "🔒";
+            }
+            else
+            {
+                TxtPassword.Password = TxtPasswordVisible.Text;
+                TxtPassword.Visibility = Visibility.Visible;
+                TxtPasswordVisible.Visibility = Visibility.Collapsed;
+                BtnTogglePassword.Content = "👁";
+            }
+        }
+
+        /// <summary>
+        /// Показывает или скрывает выбор группы в зависимости от выбранной роли
         /// </summary>
         private void CmbRole_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -36,14 +83,14 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Выполняет вход или регистрацию пользователя.
+        /// Выполняет вход или регистрацию пользователя
         /// </summary>
         private void Login_Click(object sender, RoutedEventArgs e)
         {
             try
             {
                 string login = TxtLogin.Text.Trim();
-                string password = TxtPassword.Password.Trim();
+                string password = TxtPassword.Visibility == Visibility.Visible ? TxtPassword.Password.Trim() : TxtPasswordVisible.Text.Trim();
                 string role = (CmbRole.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Студент";
                 string groupName = CmbGroup.Text.Trim();
 
@@ -57,6 +104,15 @@ namespace AttendanceApp
                 {
                     MessageBox.Show("Укажите вашу группу!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
+                }
+
+                if (ChkRememberMe.IsChecked == true)
+                {
+                    File.WriteAllLines(_rememberFile, new[] { login, password });
+                }
+                else
+                {
+                    if (File.Exists(_rememberFile)) File.Delete(_rememberFile);
                 }
 
                 var existingUser = DatabaseFacade.Instance.GetUsers().FirstOrDefault(u => u.Login == login);
@@ -88,7 +144,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает главное окно приложения.
+        /// Открывает главное окно приложения и закрывает окно авторизации
         /// </summary>
         private void OpenMainWindow()
         {

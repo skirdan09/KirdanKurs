@@ -5,7 +5,7 @@ using System.Linq;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Паттерн Фасад. Предоставляет упрощенный интерфейс для работы с данными.
+    /// Предоставляет упрощенный интерфейс для работы с данными приложения
     /// </summary>
     public class DatabaseFacade
     {
@@ -14,45 +14,58 @@ namespace AttendanceApp
         private DataMemento _memento;
 
         /// <summary>
-        /// Единственный экземпляр фасада.
+        /// Экземпляр фасада 
         /// </summary>
         public static DatabaseFacade Instance => _instance ??= new DatabaseFacade();
 
+        /// <summary>
+        /// Загружает данные из файла или создает начальные данные
+        /// </summary>
         private DatabaseFacade()
         {
-            // Ссылку на единственный экземпляр присваиваем ПЕРВЫМ делом,
-            // чтобы обращения к Instance из конструктора не создавали новый фасад.
-            _instance = this;
-
             var loaded = DataMemento.LoadFromFile(_dataFilePath);
             _memento = loaded ?? new DataMemento();
-
-            if (_memento.Groups.Count == 0)
-            {
-                InitializeDefaultData();
-                SaveState();
-            }
+            if (_memento.Groups.Count == 0) { InitializeDefaultData(); SaveState(); }
         }
 
-        /// <summary>Возвращает список всех групп.</summary>
+        /// <summary>
+        /// Возвращает список всех групп
+        /// </summary>
         public List<Group> GetGroups() => _memento.Groups;
 
-        /// <summary>Возвращает список всех студентов.</summary>
+        /// <summary>
+        /// Возвращает список всех студентов.
+        /// </summary>
         public List<Student> GetStudents() => _memento.Students;
 
-        /// <summary>Возвращает список всех дисциплин.</summary>
+        /// <summary>
+        /// Возвращает список всех дисциплин
+        /// </summary>
         public List<Discipline> GetDisciplines() => _memento.Disciplines;
 
-        /// <summary>Возвращает список всех пользователей.</summary>
+        /// <summary>
+        /// Возвращает список всех пользователей
+        /// </summary>
         public List<User> GetUsers() => _memento.Users;
 
-        /// <summary>Возвращает текущего пользователя.</summary>
+        /// <summary>
+        /// Возвращает список всех оценок
+        /// </summary>
+        public List<Grade> GetGrades() => _memento.Grades;
+
+        /// <summary>
+        /// Текущий авторизованный пользователь
+        /// </summary>
         public User? CurrentUser { get; set; }
 
-        /// <summary>Возвращает название группы по её Id.</summary>
+        /// <summary>
+        /// Возвращает название группы по её идентификатору
+        /// </summary>
         public string GetGroupName(int groupId) => _memento.Groups.Find(g => g.Id == groupId)?.Name ?? "Неизвестно";
 
-        /// <summary>Добавляет нового студента.</summary>
+        /// <summary>
+        /// Добавляет нового студента в базу данных
+        /// </summary>
         public void AddStudent(Student student)
         {
             if (student == null) throw new ArgumentNullException(nameof(student));
@@ -61,7 +74,9 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>Удаляет студента.</summary>
+        /// <summary>
+        /// Удаляет студента из базы данных
+        /// </summary>
         public void DeleteStudent(Student student)
         {
             if (student == null) throw new ArgumentNullException(nameof(student));
@@ -69,7 +84,9 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>Добавляет новую группу.</summary>
+        /// <summary>
+        /// Добавляет новую группу в базу данных
+        /// </summary>
         public void AddGroup(Group group)
         {
             if (group == null) throw new ArgumentNullException(nameof(group));
@@ -78,7 +95,9 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>Удаляет группу.</summary>
+        /// <summary>
+        /// Удаляет группу из базы данных
+        /// </summary>
         public void DeleteGroup(Group group)
         {
             if (group == null) throw new ArgumentNullException(nameof(group));
@@ -86,7 +105,9 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>Добавляет запись о посещаемости.</summary>
+        /// <summary>
+        /// Добавляет запись о посещаемости в базу данных
+        /// </summary>
         public void AddAttendance(AttendanceRecord record)
         {
             if (record == null) throw new ArgumentNullException(nameof(record));
@@ -95,12 +116,49 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>Сохраняет текущее состояние.</summary>
-        private void SaveState()
+        /// <summary>
+        /// Добавляет или обновляет оценку студента с указанной датой
+        /// </summary>
+        public void SaveGradeWithDate(int studentId, int disciplineId, int value, DateTime date)
         {
-            _memento.SaveToFile(_dataFilePath);
+            var existingGrade = _memento.Grades.FirstOrDefault(g => g.StudentId == studentId && g.DisciplineId == disciplineId);
+            if (existingGrade != null)
+            {
+                existingGrade.Value = value;
+                existingGrade.Date = date;
+            }
+            else
+            {
+                _memento.Grades.Add(new Grade
+                {
+                    Id = _memento.Grades.Count > 0 ? _memento.Grades.Max(g => g.Id) + 1 : 1,
+                    StudentId = studentId,
+                    DisciplineId = disciplineId,
+                    Value = value,
+                    Date = date
+                });
+            }
+            SaveState();
         }
 
+        /// <summary>
+        /// Загружает данные из указанного JSON-файла и сохраняет как текущее состояние
+        /// </summary>
+        public void LoadStateFromFile(string filePath)
+        {
+            var loaded = DataMemento.LoadFromFile(filePath);
+            if (loaded != null) { _memento = loaded; SaveState(); }
+            else throw new Exception("Не удалось загрузить данные из файла.");
+        }
+
+        /// <summary>
+        /// Сохраняет текущее состояние в файл
+        /// </summary>
+        private void SaveState() => _memento.SaveToFile(_dataFilePath);
+
+        /// <summary>
+        /// Инициализирует базу данных начальными демонстрационными данными
+        /// </summary>
         private void InitializeDefaultData()
         {
             _memento.Groups.Add(new Group { Id = 1, Name = "3ПК1" });

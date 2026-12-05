@@ -5,12 +5,12 @@ using System.Windows;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Логика взаимодействия для главного окна.
+    /// Логика взаимодействия для главного окна
     /// </summary>
     public partial class MainWindow : Window
     {
         /// <summary>
-        /// Инициализирует главное окно.
+        /// Инициализирует главное окно
         /// </summary>
         public MainWindow()
         {
@@ -20,7 +20,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Обновляет текущую дату и время.
+        /// Обновляет текущую дату и время
         /// </summary>
         private void UpdateDate()
         {
@@ -30,7 +30,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Применяет правила интерфейса в зависимости от роли пользователя.
+        /// Применяет правила интерфейса в зависимости от роли пользователя
         /// </summary>
         private void ApplyRoleRules()
         {
@@ -43,7 +43,6 @@ namespace AttendanceApp
 
                 BtnDisciplines.Visibility = Visibility.Collapsed;
                 BtnReports.Visibility = Visibility.Collapsed;
-                BtnSettings.Visibility = Visibility.Collapsed;
                 BtnStudents.Visibility = Visibility.Collapsed;
                 BtnGroups.Visibility = Visibility.Collapsed;
                 BtnAttendance.Visibility = Visibility.Collapsed;
@@ -94,7 +93,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Закрывает приложение.
+        /// Закрывает приложение
         /// </summary>
         private void Exit_Click(object sender, RoutedEventArgs e)
         {
@@ -102,7 +101,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно студентов.
+        /// Открывает окно студентов
         /// </summary>
         private void BtnStudents_Click(object sender, RoutedEventArgs e)
         {
@@ -120,7 +119,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно групп.
+        /// Открывает окно групп
         /// </summary>
         private void BtnGroups_Click(object sender, RoutedEventArgs e)
         {
@@ -138,7 +137,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно дисциплин.
+        /// Открывает окно дисциплин
         /// </summary>
         private void BtnDisciplines_Click(object sender, RoutedEventArgs e)
         {
@@ -156,7 +155,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно посещаемости.
+        /// Открывает окно посещаемости
         /// </summary>
         private void BtnAttendance_Click(object sender, RoutedEventArgs e)
         {
@@ -173,7 +172,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно настроек.
+        /// Открывает окно настроек
         /// </summary>
         private void BtnSettings_Click(object sender, RoutedEventArgs e)
         {
@@ -186,6 +185,23 @@ namespace AttendanceApp
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Открывает окно успеваемости
+        /// </summary>
+        private void BtnGrades_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var win = new GradesWindow();
+                win.Owner = this;
+                win.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при открытии успеваемости: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }
