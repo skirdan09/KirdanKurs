@@ -15,7 +15,7 @@
                 <TextBlock Text="Добро пожаловать" FontSize="28" FontWeight="Bold" Foreground="#6D2331" HorizontalAlignment="Center"/>
                 <TextBlock Text="Войдите в систему учета" FontSize="14" Foreground="#888" HorizontalAlignment="Center" Margin="0,5,0,30"/>
 
-                <TextBlock Text="Логин" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBlock Text="Логин (ФИО преподавателя)" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
                 <TextBox x:Name="TxtLogin" Height="40" Padding="10,8" BorderBrush="#E5D5D8" FontSize="15" Margin="0,0,0,15"/>
 
                 <TextBlock Text="Пароль" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>

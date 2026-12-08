@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Модель пользователя системы
+    /// Модель пользователя системы (преподаватель или студент).
     /// </summary>
     public class User
     {
@@ -14,22 +14,25 @@ namespace AttendanceApp
         /// Логин пользователя
         /// </summary>
         public string Login { get; set; } = string.Empty;
+
         /// <summary>
         /// Пароль пользователя
         /// </summary>
         public string Password { get; set; } = string.Empty;
+
         /// <summary>
-        /// Роль (Студент / Преподаватель)
+        /// Роль пользователя (Преподаватель или Студент)
         /// </summary>
         public string Role { get; set; } = string.Empty;
-        /// <summary>
-        /// Название группы (для студентов)
-        /// </summary>
+
+        ///<summary>
+        /// Название группы 
+        ///</summary>
         public string GroupName { get; set; } = string.Empty;
     }
 
     /// <summary>
-    /// Модель учебной группы
+    /// Учебная группа
     /// </summary>
     public class Group
     {
@@ -37,6 +40,7 @@ namespace AttendanceApp
         /// Уникальный идентификатор группы
         /// </summary>
         public int Id { get; set; }
+
         /// <summary>
         /// Название группы
         /// </summary>
@@ -57,18 +61,20 @@ namespace AttendanceApp
         /// Уникальный идентификатор студента
         /// </summary>
         public int Id { get; set; }
+
         /// <summary>
         /// ФИО студента
         /// </summary>
         public string FullName { get; set; } = string.Empty;
+
         /// <summary>
         /// Идентификатор группы, к которой относится студент
         /// </summary>
         public int GroupId { get; set; }
 
         /// <summary>
-        /// Название группы 
-        /// </summary>
+        /// Название группы
+        ///</summary>
         public string GroupName => DatabaseFacade.Instance.GetGroupName(GroupId);
     }
 
@@ -81,27 +87,35 @@ namespace AttendanceApp
         /// Уникальный идентификатор дисциплины
         /// </summary>
         public int Id { get; set; }
+
         /// <summary>
         /// Код дисциплины
         /// </summary>
         public string Code { get; set; } = string.Empty;
+
         /// <summary>
         /// Название дисциплины
         /// </summary>
         public string Name { get; set; } = string.Empty;
+
         /// <summary>
-        /// Категория дисциплины
+        /// Категория дисциплины МДК, Общепрофессиональные и т.д
         /// </summary>
         public string Category { get; set; } = string.Empty;
+
         /// <summary>
-        /// ФИО преподавателя
+        /// ФИО преподавателя, ведущего дисциплину
         /// </summary>
         public string Teacher { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Кол-во часов по дисциплине
+        /// </summary>
         public int Hours { get; set; }
     }
 
     /// <summary>
-    /// Модель записи о посещаемости
+    /// Записи о посещаемости с расширенными статусами
     /// </summary>
     public class AttendanceRecord
     {
@@ -109,26 +123,35 @@ namespace AttendanceApp
         /// Уникальный идентификатор записи
         /// </summary>
         public int Id { get; set; }
+
         /// <summary>
         /// Идентификатор студента
         /// </summary>
         public int StudentId { get; set; }
+
         /// <summary>
         /// Идентификатор дисциплины
         /// </summary>
         public int DisciplineId { get; set; }
+
         /// <summary>
         /// Дата занятия
         /// </summary>
         public DateTime Date { get; set; }
+
         /// <summary>
-        /// Был ли студент на занятии
+        /// Тема занятия
         /// </summary>
-        public bool IsPresent { get; set; }
+        public string Topic { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Статус посещаемости: 0 - Присутствовал, 1 - Уважительная причина, 2 - Неуважительная причина, 3 - Опоздал
+        /// </summary>
+        public int Status { get; set; }
     }
 
     /// <summary>
-    /// Модель оценки студента
+    /// Оценки студента по дисциплине
     /// </summary>
     public class Grade
     {
@@ -136,21 +159,30 @@ namespace AttendanceApp
         /// Уникальный идентификатор оценки
         /// </summary>
         public int Id { get; set; }
+
         /// <summary>
         /// Идентификатор студента
         /// </summary>
         public int StudentId { get; set; }
 
+        /// <summary>
+        /// Идентификатор дисциплины
+        /// </summary>
         public int DisciplineId { get; set; }
+
         /// <summary>
         /// Значение оценки
         /// </summary>
         public int Value { get; set; }
+
+        /// <summary>
+        /// Дата выставления оценки
+        /// </summary>
         public DateTime Date { get; set; }
     }
 
     /// <summary>
-    /// Сохраняет и восстанавливает состояние данных
+    /// Сохраняет и восстанавливает состояние данных приложения
     /// </summary>
     public class DataMemento
     {
@@ -158,25 +190,30 @@ namespace AttendanceApp
         /// Список групп
         /// </summary>
         public List<Group> Groups { get; set; } = new();
-        /// <summary>
-        /// Список студентов
-        /// </summary>
+
+        /// <summary>Список студентов.</summary>
         public List<Student> Students { get; set; } = new();
-        /// <summary>Список дисциплин.</summary>
+
+        /// <summary>
+        /// Список дисциплин
+        /// </summary>
         public List<Discipline> Disciplines { get; set; } = new();
+
         /// <summary>Список пользователей.</summary>
         public List<User> Users { get; set; } = new();
+
         /// <summary>
         /// Список записей о посещаемости
         /// </summary>
         public List<AttendanceRecord> AttendanceRecords { get; set; } = new();
+
         /// <summary>
         /// Список оценок
         /// </summary>
         public List<Grade> Grades { get; set; } = new();
 
         /// <summary>
-        /// Сохраняет снимок состояния в файл
+        /// Сохраняет текущее состояние данных в JSON-файл
         /// </summary>
         public void SaveToFile(string path)
         {
@@ -186,7 +223,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Загружает снимок состояния из файла
+        /// Загружает состояние данных из JSON-файла
         /// </summary>
         public static DataMemento? LoadFromFile(string path)
         {

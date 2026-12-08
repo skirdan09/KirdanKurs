@@ -1,18 +1,19 @@
 ﻿<Window x:Class="AttendanceApp.AttendanceWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Посещаемость" Height="650" Width="850"
+        Title="Посещаемость" Height="700" Width="950"
         WindowStartupLocation="CenterOwner" Background="#FAF6F7" FontFamily="Segoe UI">
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock x:Name="TxtHeader" Text="Отметка посещаемости" FontSize="24" FontWeight="Bold" Foreground="#6D2331" Margin="0,0,0,15"/>
+        <TextBlock x:Name="TxtHeader" Text="Журнал посещаемости" FontSize="24" FontWeight="Bold" Foreground="#6D2331" Margin="0,0,0,15"/>
 
         <Grid Grid.Row="1" Margin="0,0,0,15">
             <Grid.ColumnDefinitions>
@@ -25,11 +26,16 @@
             </StackPanel>
             <StackPanel Grid.Column="1" Margin="10,0,0,0">
                 <TextBlock Text="Дисциплина" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                <ComboBox x:Name="CmbDiscipline" Height="35" DisplayMemberPath="Name"/>
+                <ComboBox x:Name="CmbDiscipline" Height="35" SelectionChanged="CmbDiscipline_SelectionChanged" DisplayMemberPath="Name"/>
             </StackPanel>
         </Grid>
 
-        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="15">
+        <StackPanel Grid.Row="2" Margin="0,0,0,15">
+            <TextBlock Text="Тема занятия" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+            <TextBox x:Name="TxtTopic" Height="35" Padding="8,5" BorderBrush="#E5D5D8" VerticalContentAlignment="Center"/>
+        </StackPanel>
+
+        <Border Grid.Row="3" Background="White" CornerRadius="8" Padding="15">
             <Border.Effect>
                 <DropShadowEffect Color="#20000000" BlurRadius="10" ShadowDepth="2"/>
             </Border.Effect>
@@ -38,12 +44,23 @@
                       HorizontalGridLinesBrush="#F0F0F0" RowHeaderWidth="0" CanUserAddRows="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Студент" Binding="{Binding FullName}" Width="*" IsReadOnly="True"/>
-                    <DataGridCheckBoxColumn Header="Присутствовал" Binding="{Binding IsPresent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="150"/>
+                    <DataGridTemplateColumn Header="Статус" Width="250">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ComboBox SelectedIndex="{Binding Status, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="2">
+                                    <ComboBoxItem Content="Присутствовал"/>
+                                    <ComboBoxItem Content="Уважительная причина"/>
+                                    <ComboBoxItem Content="Неуважительная причина"/>
+                                    <ComboBoxItem Content="Опоздал"/>
+                                </ComboBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
         </Border>
 
-        <Button x:Name="BtnSave" Grid.Row="3" Content="Сохранить посещаемость" Background="#6D2331" Foreground="White" 
+        <Button x:Name="BtnSave" Grid.Row="4" Content="Сохранить журнал" Background="#6D2331" Foreground="White" 
                 BorderThickness="0" Padding="15,12" Margin="0,15,0,0" FontSize="16" FontWeight="SemiBold" 
                 Cursor="Hand" HorizontalAlignment="Right" Click="Save_Click">
             <Button.Resources>

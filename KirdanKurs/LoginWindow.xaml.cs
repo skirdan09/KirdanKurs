@@ -46,7 +46,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Переключает видимость пароля (показывает или скрывает символы)
+        /// Переключает видимость пароля показывает или скрывает символы
         /// </summary>
         private void BtnTogglePassword_Click(object sender, RoutedEventArgs e)
         {
@@ -83,7 +83,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Выполняет вход или регистрацию пользователя
+        /// Выполняет вход или регистрацию пользователя с проверкой для преподавателей
         /// </summary>
         private void Login_Click(object sender, RoutedEventArgs e)
         {
@@ -104,6 +104,22 @@ namespace AttendanceApp
                 {
                     MessageBox.Show("Укажите вашу группу!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
+                }
+
+                /// <summary>
+                /// Проверка для преподавателей по логину те ФИО
+                /// <summary>
+                if (role == "Преподаватель")
+                {
+                    var teachers = DatabaseFacade.Instance.GetAllTeacherNames();
+                    bool isTeacherValid = teachers.Any(t => t.ToLower().Contains(login.ToLower()));
+
+                    if (!isTeacherValid)
+                    {
+                        MessageBox.Show("Преподаватель с таким ФИО не найден в базе дисциплин! Обратитесь к администратору.",
+                                        "Доступ запрещен", MessageBoxButton.OK, MessageBoxImage.Stop);
+                        return;
+                    }
                 }
 
                 if (ChkRememberMe.IsChecked == true)

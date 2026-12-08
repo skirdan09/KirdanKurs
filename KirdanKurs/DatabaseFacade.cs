@@ -5,7 +5,7 @@ using System.Linq;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Предоставляет упрощенный интерфейс для работы с данными приложения
+    ///  Предоставляет упрощенный интерфейс для работы с данными приложения
     /// </summary>
     public class DatabaseFacade
     {
@@ -13,9 +13,7 @@ namespace AttendanceApp
         private readonly string _dataFilePath = "data.json";
         private DataMemento _memento;
 
-        /// <summary>
-        /// Экземпляр фасада 
-        /// </summary>
+     
         public static DatabaseFacade Instance => _instance ??= new DatabaseFacade();
 
         /// <summary>
@@ -34,7 +32,7 @@ namespace AttendanceApp
         public List<Group> GetGroups() => _memento.Groups;
 
         /// <summary>
-        /// Возвращает список всех студентов.
+        /// Возвращает список всех студентов
         /// </summary>
         public List<Student> GetStudents() => _memento.Students;
 
@@ -64,7 +62,19 @@ namespace AttendanceApp
         public string GetGroupName(int groupId) => _memento.Groups.Find(g => g.Id == groupId)?.Name ?? "Неизвестно";
 
         /// <summary>
-        /// Добавляет нового студента в базу данных
+        /// Возвращает список ФИО всех преподавателей, ведущих дисциплины
+        /// </summary>
+        public List<string> GetAllTeacherNames()
+        {
+            return _memento.Disciplines
+                .Select(d => d.Teacher)
+                .Where(t => !string.IsNullOrWhiteSpace(t))
+                .Distinct()
+                .ToList();
+        }
+
+        /// <summary>
+        /// Добавляет нового студента в бд
         /// </summary>
         public void AddStudent(Student student)
         {
@@ -75,7 +85,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Удаляет студента из базы данных
+        /// Удаляет студента из бд
         /// </summary>
         public void DeleteStudent(Student student)
         {
@@ -85,7 +95,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Добавляет новую группу в базу данных
+        /// Добавляет новую группу в бд
         /// </summary>
         public void AddGroup(Group group)
         {
@@ -96,7 +106,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Удаляет группу из базы данных
+        /// Удаляет группу из бд
         /// </summary>
         public void DeleteGroup(Group group)
         {
@@ -106,7 +116,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Добавляет запись о посещаемости в базу данных
+        /// Добавляет запись о посещаемости в бд
         /// </summary>
         public void AddAttendance(AttendanceRecord record)
         {
@@ -150,6 +160,10 @@ namespace AttendanceApp
             if (loaded != null) { _memento = loaded; SaveState(); }
             else throw new Exception("Не удалось загрузить данные из файла.");
         }
+        /// <summary>
+        /// Возвращает список всех записей о посещаемости
+        /// </summary>
+        public List<AttendanceRecord> GetAttendanceRecords() => _memento.AttendanceRecords;
 
         /// <summary>
         /// Сохраняет текущее состояние в файл
@@ -157,7 +171,7 @@ namespace AttendanceApp
         private void SaveState() => _memento.SaveToFile(_dataFilePath);
 
         /// <summary>
-        /// Инициализирует базу данных начальными демонстрационными данными
+        /// Инициализирует бд начальными демонстрационными данными
         /// </summary>
         private void InitializeDefaultData()
         {

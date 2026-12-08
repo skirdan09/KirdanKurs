@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 
@@ -10,13 +11,14 @@ namespace AttendanceApp
     public partial class MainWindow : Window
     {
         /// <summary>
-        /// Инициализирует главное окно
+        /// Инициализирует главное окно и загружает данные
         /// </summary>
         public MainWindow()
         {
             InitializeComponent();
             ApplyRoleRules();
             UpdateDate();
+            LoadGradesData();
         }
 
         /// <summary>
@@ -27,6 +29,57 @@ namespace AttendanceApp
             string[] days = { "Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота" };
             DateTime now = DateTime.Now;
             TxtDate.Text = $"{days[(int)now.DayOfWeek]}, {now:dd MMMM yyyy, HH:mm}";
+        }
+
+        /// <summary>
+        /// Загружает данные об успеваемости в таблицы должников и отличников
+        /// </summary>
+        private void LoadGradesData()
+        {
+            if (DatabaseFacade.Instance.CurrentUser == null || DatabaseFacade.Instance.CurrentUser.Role != "Преподаватель")
+                return;
+
+            var allStudents = DatabaseFacade.Instance.GetStudents();
+            var allGrades = DatabaseFacade.Instance.GetGrades();
+            var allDisciplines = DatabaseFacade.Instance.GetDisciplines();
+
+            var debtorsList = new List<StudentGradeViewModel>();
+            var excellentList = new List<StudentGradeViewModel>();
+
+            foreach (var student in allStudents)
+            {
+                var studentGrades = allGrades.Where(g => g.StudentId == student.Id).ToList();
+                if (studentGrades.Count == 0) continue;
+
+                double avgGrade = studentGrades.Average(g => g.Value);
+                var badGrades = studentGrades.Where(g => g.Value <= 2).ToList();
+
+                if (badGrades.Any())
+                {
+                    string debts = string.Join(", ", badGrades.Select(bg =>
+                        allDisciplines.FirstOrDefault(d => d.Id == bg.DisciplineId)?.Name ?? "Неизвестно"));
+
+                    debtorsList.Add(new StudentGradeViewModel
+                    {
+                        FullName = student.FullName,
+                        GroupName = student.GroupName,
+                        Debt = debts
+                    });
+                }
+
+                if (avgGrade >= 4.5)
+                {
+                    excellentList.Add(new StudentGradeViewModel
+                    {
+                        FullName = student.FullName,
+                        GroupName = student.GroupName,
+                        AvgGrade = Math.Round(avgGrade, 2).ToString()
+                    });
+                }
+            }
+
+            DebtorsDataGrid.ItemsSource = debtorsList;
+            ExcellentDataGrid.ItemsSource = excellentList;
         }
 
         /// <summary>
@@ -65,8 +118,22 @@ namespace AttendanceApp
                 TxtStat3Name.Text = "Долгов";
                 TxtStat3Value.Text = "0";
 
+                string login = DatabaseFacade.Instance.CurrentUser.Login.ToLower();
+                var currentStudent = DatabaseFacade.Instance.GetStudents().FirstOrDefault(s => s.FullName.ToLower().Contains(login));
+
+                if (currentStudent != null)
+                {
+                    var records = DatabaseFacade.Instance.GetAttendanceRecords().Where(a => a.StudentId == currentStudent.Id).ToList();
+                    int total = records.Count;
+                    int present = records.Count(a => a.Status == 0);
+                    double percent = total > 0 ? (present * 100.0 / total) : 0;
+                    TxtStat4Value.Text = $"{Math.Round(percent, 1)}%";
+                }
+                else
+                {
+                    TxtStat4Value.Text = "0%";
+                }
                 TxtStat4Name.Text = "Посещаемость";
-                TxtStat4Value.Text = "85%";
             }
             else
             {
@@ -198,11 +265,40 @@ namespace AttendanceApp
                 var win = new GradesWindow();
                 win.Owner = this;
                 win.ShowDialog();
+                LoadGradesData();
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка при открытии успеваемости: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        /// <summary>
+        /// Открывает окно расписания занятий
+        /// </summary>
+        private void BtnSchedule_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var win = new ScheduleWindow();
+                win.Owner = this;
+                win.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при открытии расписания: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Для отображения данных об успеваемости на главном экране
+    /// </summary>
+    public class StudentGradeViewModel
+    {
+        public string FullName { get; set; } = string.Empty;
+        public string GroupName { get; set; } = string.Empty;
+        public string Debt { get; set; } = string.Empty;
+        public string AvgGrade { get; set; } = string.Empty;
     }
 }
