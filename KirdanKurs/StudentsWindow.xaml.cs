@@ -5,51 +5,75 @@ using System.Windows.Controls;
 
 namespace AttendanceApp
 {
+    /// <summary>
+    /// Логика взаимодействия для окна справочника студентов.
+    /// </summary>
     public partial class StudentsWindow : Window
     {
+        /// <summary>
+        /// Инициализирует окно студентов и настраивает права доступа.
+        /// </summary>
         public StudentsWindow()
         {
             InitializeComponent();
             CmbGroupFilter.ItemsSource = DatabaseFacade.Instance.GetGroups();
+
             if (CmbGroupFilter.Items.Count > 0) CmbGroupFilter.SelectedIndex = 0;
+
+            if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role == "Студент")
+            {
+                ActionPanel.Visibility = Visibility.Collapsed;
+                StudentsDataGrid.IsReadOnly = true;
+
+                var studentGroup = DatabaseFacade.Instance.GetGroups().FirstOrDefault(g => g.Name == DatabaseFacade.Instance.CurrentUser.GroupName);
+                if (studentGroup != null)
+                {
+                    CmbGroupFilter.ItemsSource = new System.Collections.Generic.List<Group> { studentGroup };
+                    CmbGroupFilter.SelectedIndex = 0;
+                    CmbGroupFilter.IsEnabled = false;
+                }
+            }
         }
 
+        /// <summary>
+        /// Фильтрует список студентов по выбранной группе.
+        /// </summary>
         private void CmbGroupFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (CmbGroupFilter.SelectedItem is Group selectedGroup)
             {
                 StudentsDataGrid.ItemsSource = DatabaseFacade.Instance.GetStudents().Where(s => s.GroupId == selectedGroup.Id).ToList();
             }
-            else
-            {
-                StudentsDataGrid.ItemsSource = DatabaseFacade.Instance.GetStudents();
-            }
         }
 
+        /// <summary>
+        /// Добавляет нового студента в базу данных.
+        /// </summary>
         private void AddBtn_Click(object sender, RoutedEventArgs e)
         {
-            try
+            if (CmbGroupFilter.SelectedItem is Group selectedGroup)
             {
-                if (CmbGroupFilter.SelectedItem is Group selectedGroup)
+                var newStudent = new Student
                 {
-                    var newStudent = new Student { FullName = "Новый студент", GroupId = selectedGroup.Id };
-                    DatabaseFacade.Instance.AddStudent(newStudent);
-                    CmbGroupFilter_SelectionChanged(CmbGroupFilter, null!);
-                }
-                else
-                {
-                    MessageBox.Show("Выберите группу для добавления студента!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка при добавлении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    FullName = "Новый студент",
+                    GroupId = selectedGroup.Id,
+                    BirthDate = DateTime.Now,
+                    Contact = "Не указано",
+                    Status = "Обучается"
+                };
+                DatabaseFacade.Instance.AddStudent(newStudent);
+                CmbGroupFilter_SelectionChanged(null, null);
             }
         }
 
+        /// <summary>
+        /// Сохраняет изменения в таблице студентов.
+        /// </summary>
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Данные сохранены!", "Успех");
+            StudentsDataGrid.CommitEdit();
+            StudentsDataGrid.CommitEdit();
+            MessageBox.Show("Изменения сохранены!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

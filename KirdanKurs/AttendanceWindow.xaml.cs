@@ -119,7 +119,7 @@ namespace AttendanceApp
                         StudentId = s.Id,
                         FullName = s.FullName,
                         Status = record != null ? record.Status : 0,
-                        StatusText = ""
+                        StatusText = record != null ? GetStatusText(record.Status) : ""
                     };
                 }).ToList();
             }
@@ -177,7 +177,7 @@ namespace AttendanceApp
     }
 
     /// <summary>
-    /// Модель для отображения посещаемости в таблице
+    /// Для отображения посещаемости в таблице
     /// </summary>
     public class AttendanceViewModel
     {

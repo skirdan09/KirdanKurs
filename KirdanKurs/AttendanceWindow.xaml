@@ -44,15 +44,41 @@
                       HorizontalGridLinesBrush="#F0F0F0" RowHeaderWidth="0" CanUserAddRows="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Студент" Binding="{Binding FullName}" Width="*" IsReadOnly="True"/>
+
                     <DataGridTemplateColumn Header="Статус" Width="250">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <ComboBox SelectedIndex="{Binding Status, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="2">
-                                    <ComboBoxItem Content="Присутствовал"/>
-                                    <ComboBoxItem Content="Уважительная причина"/>
-                                    <ComboBoxItem Content="Неуважительная причина"/>
-                                    <ComboBoxItem Content="Опоздал"/>
-                                </ComboBox>
+                                <Grid>
+                                    <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Margin="5,0" Foreground="Black">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ElementName=TxtHeader, Path=Text}" Value="Моя посещаемость">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+
+                                    <ComboBox SelectedIndex="{Binding Status, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="2">
+                                        <ComboBox.Style>
+                                            <Style TargetType="ComboBox">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ElementName=TxtHeader, Path=Text}" Value="Моя посещаемость">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ComboBox.Style>
+                                        <ComboBoxItem Content="Присутствовал"/>
+                                        <ComboBoxItem Content="Уважительная причина"/>
+                                        <ComboBoxItem Content="Неуважительная причина"/>
+                                        <ComboBoxItem Content="Опоздал"/>
+                                    </ComboBox>
+                                </Grid>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>

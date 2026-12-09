@@ -6,21 +6,27 @@ using System.Windows.Controls;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Логика взаимодействия для окна групп.
+    /// Логика взаимодействия для окна справочника групп.
     /// </summary>
     public partial class GroupsWindow : Window
     {
         /// <summary>
-        /// Инициализирует окно групп.
+        /// Инициализирует окно групп и настраивает права доступа.
         /// </summary>
         public GroupsWindow()
         {
             InitializeComponent();
             UpdateGrid();
+
+            if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role == "Студент")
+            {
+                ActionPanel.Visibility = Visibility.Collapsed;
+                GroupsDataGrid.IsReadOnly = true;
+            }
         }
 
         /// <summary>
-        /// Обновляет таблицу групп.
+        /// Обновляет данные в таблице групп.
         /// </summary>
         private void UpdateGrid()
         {
@@ -33,51 +39,27 @@ namespace AttendanceApp
         /// </summary>
         private void AddBtn_Click(object sender, RoutedEventArgs e)
         {
-            try
+            var newGroup = new Group
             {
-                var newGroup = new Group { Name = "Новая группа" };
-                DatabaseFacade.Instance.AddGroup(newGroup);
-                UpdateGrid();
-                GroupsDataGrid.SelectedItem = newGroup;
-                GroupsDataGrid.ScrollIntoView(newGroup);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка при добавлении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+                Name = "Новая группа",
+                Course = 1,
+                Specialty = "Не указана",
+                Curator = "Не указан"
+            };
+            DatabaseFacade.Instance.AddGroup(newGroup);
+            UpdateGrid();
+            GroupsDataGrid.SelectedItem = newGroup;
+            GroupsDataGrid.ScrollIntoView(newGroup);
         }
 
         /// <summary>
-        /// Сохраняет изменения в таблице.
+        /// Сохраняет изменения в таблице групп.
         /// </summary>
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
             GroupsDataGrid.CommitEdit();
             GroupsDataGrid.CommitEdit();
             MessageBox.Show("Изменения сохранены!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-
-        /// <summary>
-        /// Удаляет выбранную группу.
-        /// </summary>
-        private void DeleteBtn_Click(object sender, RoutedEventArgs e)
-        {
-            var btn = sender as Button;
-            if (btn?.DataContext is Group group)
-            {
-                if (MessageBox.Show($"Удалить группу \"{group.Name}\"?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
-                {
-                    try
-                    {
-                        DatabaseFacade.Instance.DeleteGroup(group);
-                        UpdateGrid();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Ошибка при удалении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                }
-            }
         }
     }
 }

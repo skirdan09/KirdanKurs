@@ -5,7 +5,7 @@ using System.Linq;
 namespace AttendanceApp
 {
     /// <summary>
-    ///  Предоставляет упрощенный интерфейс для работы с данными приложения
+    /// Паттерн Фасад. Предоставляет упрощенный интерфейс для работы с данными приложения.
     /// </summary>
     public class DatabaseFacade
     {
@@ -13,12 +13,11 @@ namespace AttendanceApp
         private readonly string _dataFilePath = "data.json";
         private DataMemento _memento;
 
-     
+        /// <summary>
+        /// Единственный экземпляр фасада.
+        /// </summary>
         public static DatabaseFacade Instance => _instance ??= new DatabaseFacade();
 
-        /// <summary>
-        /// Загружает данные из файла или создает начальные данные
-        /// </summary>
         private DatabaseFacade()
         {
             var loaded = DataMemento.LoadFromFile(_dataFilePath);
@@ -26,56 +25,21 @@ namespace AttendanceApp
             if (_memento.Groups.Count == 0) { InitializeDefaultData(); SaveState(); }
         }
 
-        /// <summary>
-        /// Возвращает список всех групп
-        /// </summary>
         public List<Group> GetGroups() => _memento.Groups;
-
-        /// <summary>
-        /// Возвращает список всех студентов
-        /// </summary>
         public List<Student> GetStudents() => _memento.Students;
-
-        /// <summary>
-        /// Возвращает список всех дисциплин
-        /// </summary>
         public List<Discipline> GetDisciplines() => _memento.Disciplines;
-
-        /// <summary>
-        /// Возвращает список всех пользователей
-        /// </summary>
         public List<User> GetUsers() => _memento.Users;
-
-        /// <summary>
-        /// Возвращает список всех оценок
-        /// </summary>
         public List<Grade> GetGrades() => _memento.Grades;
-
-        /// <summary>
-        /// Текущий авторизованный пользователь
-        /// </summary>
+        public List<AttendanceRecord> GetAttendanceRecords() => _memento.AttendanceRecords;
         public User? CurrentUser { get; set; }
 
-        /// <summary>
-        /// Возвращает название группы по её идентификатору
-        /// </summary>
         public string GetGroupName(int groupId) => _memento.Groups.Find(g => g.Id == groupId)?.Name ?? "Неизвестно";
 
-        /// <summary>
-        /// Возвращает список ФИО всех преподавателей, ведущих дисциплины
-        /// </summary>
         public List<string> GetAllTeacherNames()
         {
-            return _memento.Disciplines
-                .Select(d => d.Teacher)
-                .Where(t => !string.IsNullOrWhiteSpace(t))
-                .Distinct()
-                .ToList();
+            return _memento.Disciplines.Select(d => d.Teacher).Where(t => !string.IsNullOrWhiteSpace(t)).Distinct().ToList();
         }
 
-        /// <summary>
-        /// Добавляет нового студента в бд
-        /// </summary>
         public void AddStudent(Student student)
         {
             if (student == null) throw new ArgumentNullException(nameof(student));
@@ -84,9 +48,6 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>
-        /// Удаляет студента из бд
-        /// </summary>
         public void DeleteStudent(Student student)
         {
             if (student == null) throw new ArgumentNullException(nameof(student));
@@ -94,9 +55,6 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>
-        /// Добавляет новую группу в бд
-        /// </summary>
         public void AddGroup(Group group)
         {
             if (group == null) throw new ArgumentNullException(nameof(group));
@@ -105,9 +63,6 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>
-        /// Удаляет группу из бд
-        /// </summary>
         public void DeleteGroup(Group group)
         {
             if (group == null) throw new ArgumentNullException(nameof(group));
@@ -115,9 +70,6 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>
-        /// Добавляет запись о посещаемости в бд
-        /// </summary>
         public void AddAttendance(AttendanceRecord record)
         {
             if (record == null) throw new ArgumentNullException(nameof(record));
@@ -126,9 +78,6 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>
-        /// Добавляет или обновляет оценку студента с указанной датой
-        /// </summary>
         public void SaveGradeWithDate(int studentId, int disciplineId, int value, DateTime date)
         {
             var existingGrade = _memento.Grades.FirstOrDefault(g => g.StudentId == studentId && g.DisciplineId == disciplineId);
@@ -151,39 +100,29 @@ namespace AttendanceApp
             SaveState();
         }
 
-        /// <summary>
-        /// Загружает данные из указанного JSON-файла и сохраняет как текущее состояние
-        /// </summary>
         public void LoadStateFromFile(string filePath)
         {
             var loaded = DataMemento.LoadFromFile(filePath);
             if (loaded != null) { _memento = loaded; SaveState(); }
             else throw new Exception("Не удалось загрузить данные из файла.");
         }
-        /// <summary>
-        /// Возвращает список всех записей о посещаемости
-        /// </summary>
-        public List<AttendanceRecord> GetAttendanceRecords() => _memento.AttendanceRecords;
 
-        /// <summary>
-        /// Сохраняет текущее состояние в файл
-        /// </summary>
         private void SaveState() => _memento.SaveToFile(_dataFilePath);
 
         /// <summary>
-        /// Инициализирует бд начальными демонстрационными данными
+        /// Инициализирует базу данных начальными демонстрационными данными.
         /// </summary>
         private void InitializeDefaultData()
         {
-            _memento.Groups.Add(new Group { Id = 1, Name = "3ПК1" });
-            _memento.Groups.Add(new Group { Id = 2, Name = "3ПК2" });
-            _memento.Groups.Add(new Group { Id = 3, Name = "3СА1" });
-            _memento.Groups.Add(new Group { Id = 4, Name = "3СА3" });
-            _memento.Groups.Add(new Group { Id = 5, Name = "3ВБ1" });
-            _memento.Groups.Add(new Group { Id = 6, Name = "3ВБ3" });
-            _memento.Groups.Add(new Group { Id = 7, Name = "1ПК1" });
-            _memento.Groups.Add(new Group { Id = 8, Name = "1БУ1" });
-            _memento.Groups.Add(new Group { Id = 9, Name = "2БД1" });
+            _memento.Groups.Add(new Group { Id = 1, Name = "3ПК1", Course = 3, Specialty = "Программирование в компьютерных системах", Curator = "Иванова А.П." });
+            _memento.Groups.Add(new Group { Id = 2, Name = "3ПК2", Course = 3, Specialty = "Программирование в компьютерных системах", Curator = "Петров С.И." });
+            _memento.Groups.Add(new Group { Id = 3, Name = "3СА1", Course = 3, Specialty = "Системное администрирование", Curator = "Сидорова Е.В." });
+            _memento.Groups.Add(new Group { Id = 4, Name = "3СА3", Course = 3, Specialty = "Системное администрирование", Curator = "Козлов Д.А." });
+            _memento.Groups.Add(new Group { Id = 5, Name = "3ВБ1", Course = 3, Specialty = "Веб-разработка", Curator = "Смирнов В.В." });
+            _memento.Groups.Add(new Group { Id = 6, Name = "3ВБ3", Course = 3, Specialty = "Веб-разработка", Curator = "Федоров А.А." });
+            _memento.Groups.Add(new Group { Id = 7, Name = "1ПК1", Course = 1, Specialty = "Программирование в компьютерных системах", Curator = "Николаева О.М." });
+            _memento.Groups.Add(new Group { Id = 8, Name = "1БУ1", Course = 1, Specialty = "Бухгалтерский учет", Curator = "Михайлова Т.Н." });
+            _memento.Groups.Add(new Group { Id = 9, Name = "2БД1", Course = 2, Specialty = "Банковское дело", Curator = "Кузнецов А.С." });
 
             _memento.Disciplines.Add(new Discipline { Id = 1, Code = "ОП.01", Name = "Экономика организации", Category = "Общепрофессиональные", Teacher = "Иванова А.П.", Hours = 120 });
             _memento.Disciplines.Add(new Discipline { Id = 2, Code = "ОП.02", Name = "Статистика", Category = "Общепрофессиональные", Teacher = "Петров С.И.", Hours = 90 });
@@ -209,13 +148,18 @@ namespace AttendanceApp
 
             foreach (var group in _memento.Groups)
             {
+                int baseYear = 2026 - (group.Course == 1 ? 16 : group.Course == 2 ? 17 : 18);
+
                 for (int i = 0; i < 15; i++)
                 {
                     _memento.Students.Add(new Student
                     {
                         Id = studentId++,
                         FullName = $"{lastNames[rnd.Next(lastNames.Length)]} {firstNames[rnd.Next(firstNames.Length)].Substring(0, 1)}.{patronymics[rnd.Next(patronymics.Length)].Substring(0, 1)}.",
-                        GroupId = group.Id
+                        GroupId = group.Id,
+                        BirthDate = new DateTime(baseYear, rnd.Next(1, 13), rnd.Next(1, 29)),
+                        Contact = $"+7 (9{rnd.Next(10, 99)}) {rnd.Next(100, 999)}-{rnd.Next(10, 99)}-{rnd.Next(10, 99)}",
+                        Status = rnd.Next(0, 10) > 8 ? "Отчислен" : "Обучается"
                     });
                 }
             }
