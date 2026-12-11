@@ -14,7 +14,7 @@ namespace AttendanceApp
         private readonly string _rememberFile = "remember.txt";
 
         /// <summary>
-        /// Инициализирует окно авторизации и загружает сохраненный логин
+        /// Инициализирует окно авторизации
         /// </summary>
         public LoginWindow()
         {
@@ -24,7 +24,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Загружает сохраненные логин и пароль из файла
+        /// Загружает сохраненные данные для входа
         /// </summary>
         private void LoadRememberedLogin()
         {
@@ -34,11 +34,7 @@ namespace AttendanceApp
                 {
                     string[] lines = File.ReadAllLines(_rememberFile);
                     if (lines.Length > 0) TxtLogin.Text = lines[0];
-                    if (lines.Length > 1)
-                    {
-                        TxtPassword.Password = lines[1];
-                        TxtPasswordVisible.Text = lines[1];
-                    }
+                    if (lines.Length > 1) TxtPassword.Password = lines[1];
                     ChkRememberMe.IsChecked = true;
                 }
                 catch { }
@@ -46,51 +42,44 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Переключает видимость пароля показывает или скрывает символы
-        /// </summary>
-        private void BtnTogglePassword_Click(object sender, RoutedEventArgs e)
-        {
-            if (TxtPassword.Visibility == Visibility.Visible)
-            {
-                TxtPasswordVisible.Text = TxtPassword.Password;
-                TxtPassword.Visibility = Visibility.Collapsed;
-                TxtPasswordVisible.Visibility = Visibility.Visible;
-                BtnTogglePassword.Content = "🔒";
-            }
-            else
-            {
-                TxtPassword.Password = TxtPasswordVisible.Text;
-                TxtPassword.Visibility = Visibility.Visible;
-                TxtPasswordVisible.Visibility = Visibility.Collapsed;
-                BtnTogglePassword.Content = "👁";
-            }
-        }
-
-        /// <summary>
-        /// Показывает или скрывает выбор группы в зависимости от выбранной роли
+        /// Обрабатывает смену роли. Скрывает логин для администратора
         /// </summary>
         private void CmbRole_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (GroupPanel == null) return;
+            if (GroupPanel == null || LoginPanel == null) return;
 
             var selectedItem = CmbRole.SelectedItem as ComboBoxItem;
             string role = selectedItem?.Content?.ToString() ?? "";
 
             if (role == "Студент")
+            {
                 GroupPanel.Visibility = Visibility.Visible;
-            else
+                LoginPanel.Visibility = Visibility.Visible;
+                TxtLogin.Text = "";
+            }
+            else if (role == "Администратор")
+            {
                 GroupPanel.Visibility = Visibility.Collapsed;
+                LoginPanel.Visibility = Visibility.Collapsed;
+                TxtLogin.Text = "admin";
+            }
+            else
+            {
+                GroupPanel.Visibility = Visibility.Collapsed;
+                LoginPanel.Visibility = Visibility.Visible;
+                TxtLogin.Text = "";
+            }
         }
 
         /// <summary>
-        /// Выполняет вход или регистрацию пользователя с проверкой для преподавателей
+        /// Выполняет вход или регистрацию пользователя
         /// </summary>
         private void Login_Click(object sender, RoutedEventArgs e)
         {
             try
             {
                 string login = TxtLogin.Text.Trim();
-                string password = TxtPassword.Visibility == Visibility.Visible ? TxtPassword.Password.Trim() : TxtPasswordVisible.Text.Trim();
+                string password = TxtPassword.Password.Trim();
                 string role = (CmbRole.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Студент";
                 string groupName = CmbGroup.Text.Trim();
 
@@ -106,9 +95,6 @@ namespace AttendanceApp
                     return;
                 }
 
-                /// <summary>
-                /// Проверка для преподавателей по логину те ФИО
-                /// <summary>
                 if (role == "Преподаватель")
                 {
                     var teachers = DatabaseFacade.Instance.GetAllTeacherNames();
@@ -116,10 +102,37 @@ namespace AttendanceApp
 
                     if (!isTeacherValid)
                     {
-                        MessageBox.Show("Преподаватель с таким ФИО не найден в базе дисциплин! Обратитесь к администратору.",
-                                        "Доступ запрещен", MessageBoxButton.OK, MessageBoxImage.Stop);
+                        MessageBox.Show("Преподаватель с таким ФИО не найден в базе дисциплин!", "Доступ запрещен", MessageBoxButton.OK, MessageBoxImage.Stop);
                         return;
                     }
+                }
+
+                /// <summary>
+                /// Проверка админа
+                /// <summary>
+                if (role == "Администратор")
+                {
+                    var adminUser = DatabaseFacade.Instance.GetUsers().FirstOrDefault(u => u.Role == "Администратор");
+
+                    /// <summary>
+                    /// Если админа нет в базе — создаем его с паролем 0904
+                    /// <summary>
+                    if (adminUser == null)
+                    {
+                        adminUser = new User { Login = "admin", Password = "0904", Role = "Администратор", GroupName = "" };
+                        DatabaseFacade.Instance.GetUsers().Add(adminUser);
+                        DatabaseFacade.Instance.Save();
+                    }
+
+                    if (password != adminUser.Password)
+                    {
+                        MessageBox.Show("Неверный пароль администратора!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+
+                    DatabaseFacade.Instance.CurrentUser = adminUser;
+                    OpenMainWindow();
+                    return;
                 }
 
                 if (ChkRememberMe.IsChecked == true)
@@ -160,7 +173,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает главное окно приложения и закрывает окно авторизации
+        /// Открывает главное окно
         /// </summary>
         private void OpenMainWindow()
         {

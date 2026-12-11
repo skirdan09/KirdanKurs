@@ -15,13 +15,27 @@ namespace AttendanceApp
         private bool _isStudentMode = false;
 
         /// <summary>
-        /// Инициализирует окно успеваемости, загружает списки групп и дисциплин
+        /// Инициализирует окно успеваемости
         /// </summary>
         public GradesWindow()
         {
             InitializeComponent();
+
+            if (DatabaseFacade.Instance.CurrentUser?.Role == "Преподаватель")
+            {
+                string teacherLogin = DatabaseFacade.Instance.CurrentUser.Login.ToLower();
+                var teacherDisciplines = DatabaseFacade.Instance.GetDisciplines()
+                    .Where(d => d.Teacher.ToLower().Contains(teacherLogin))
+                    .ToList();
+
+                CmbDiscipline.ItemsSource = teacherDisciplines.Count > 0 ? teacherDisciplines : DatabaseFacade.Instance.GetDisciplines();
+            }
+            else
+            {
+                CmbDiscipline.ItemsSource = DatabaseFacade.Instance.GetDisciplines();
+            }
+
             CmbGroup.ItemsSource = DatabaseFacade.Instance.GetGroups();
-            CmbDiscipline.ItemsSource = DatabaseFacade.Instance.GetDisciplines();
 
             if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role == "Студент")
             {
@@ -45,20 +59,14 @@ namespace AttendanceApp
             }
 
             if (CmbDiscipline.Items.Count > 0) CmbDiscipline.SelectedIndex = 0;
+            if (CmbControlType.Items.Count > 0) CmbControlType.SelectedIndex = 0;
         }
 
-        /// <summary>
-        /// Обрабатывает смену выбранной группы и перезагружает данные
-        /// </summary>
         private void CmbGroup_SelectionChanged(object sender, SelectionChangedEventArgs e) => LoadData();
-
-        /// <summary>
-        /// Обрабатывает смену выбранной дисциплины и перезагружает данные
-        /// </summary>
         private void CmbDiscipline_SelectionChanged(object sender, SelectionChangedEventArgs e) => LoadData();
 
         /// <summary>
-        /// Загружает список студентов и их оценки в зависимости от выбранной группы и дисциплины
+        /// Загружает список студентов и их оценки
         /// </summary>
         private void LoadData()
         {
@@ -110,7 +118,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Сохраняет выставленные оценки и даты в базу данных
+        /// Сохраняет выставленные оценки
         /// </summary>
         private void Save_Click(object sender, RoutedEventArgs e)
         {
@@ -145,7 +153,7 @@ namespace AttendanceApp
     }
 
     /// <summary>
-    /// Для отображения успеваемости в таблице
+    ///Для отображения успеваемости
     /// </summary>
     public class GradeViewModel
     {

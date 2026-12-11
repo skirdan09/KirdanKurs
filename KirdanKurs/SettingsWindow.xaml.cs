@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using Microsoft.Win32;
 
 namespace AttendanceApp
@@ -10,11 +11,11 @@ namespace AttendanceApp
     /// </summary>
     public partial class SettingsWindow : Window
     {
-        private bool _isPasswordVisible = true;
+        private bool _isPasswordVisible = false;
         private string _realPassword = string.Empty;
 
         /// <summary>
-        /// Инициализирует окно настроек, загружает данные пользователя и настраивает видимость вкладок
+        /// Инициализирует окно настроек
         /// </summary>
         public SettingsWindow()
         {
@@ -24,18 +25,18 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Скрывает вкладку "База данных" для студентов
+        /// Скрывает вкладку "База данных" для всех, кроме администратора
         /// </summary>
         private void ApplyRoleRules()
         {
-            if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role == "Студент")
+            if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role != "Администратор")
             {
                 DbTab.Visibility = Visibility.Collapsed;
             }
         }
 
         /// <summary>
-        /// Загружает логин и пароль текущего пользователя в поля окна
+        /// Загружает информацию о текущем пользователе
         /// </summary>
         private void LoadCurrentUserInfo()
         {
@@ -53,9 +54,8 @@ namespace AttendanceApp
                     _realPassword = DatabaseFacade.Instance.CurrentUser.Password;
                 }
 
-                _isPasswordVisible = true;
-                TxtCurrentPassword.Text = _realPassword;
-                TxtCurrentPassword.FontFamily = new System.Windows.Media.FontFamily("Segoe UI");
+                TxtCurrentPassword.Text = new string('*', _realPassword.Length);
+                _isPasswordVisible = false;
             }
         }
 
@@ -77,24 +77,31 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Проверяет корректность нового пароля и сохраняет его
+        /// Проверяет старый пароль и сохраняет новый
         /// </summary>
         private void ChangePassword_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                string oldPass = TxtOldPassword.Password.Trim();
                 string newPass = TxtNewPassword.Password.Trim();
                 string confirmPass = TxtConfirmPassword.Password.Trim();
 
-                if (string.IsNullOrEmpty(newPass) || string.IsNullOrEmpty(confirmPass))
+                if (string.IsNullOrEmpty(oldPass) || string.IsNullOrEmpty(newPass) || string.IsNullOrEmpty(confirmPass))
                 {
                     MessageBox.Show("Заполните все поля!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
+                if (oldPass != _realPassword)
+                {
+                    MessageBox.Show("Неверный старый пароль!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 if (newPass != confirmPass)
                 {
-                    MessageBox.Show("Пароли не совпадают!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Новые пароли не совпадают!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -114,12 +121,11 @@ namespace AttendanceApp
                         currentUser.Password = newPass;
                         _realPassword = newPass;
 
-                        if (_isPasswordVisible)
-                            TxtCurrentPassword.Text = _realPassword;
-                        else
-                            TxtCurrentPassword.Text = new string('*', _realPassword.Length);
+                        TxtCurrentPassword.Text = new string('*', _realPassword.Length);
+                        _isPasswordVisible = false;
 
                         MessageBox.Show("Пароль успешно изменен!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                        TxtOldPassword.Clear();
                         TxtNewPassword.Clear();
                         TxtConfirmPassword.Clear();
                     }
@@ -147,6 +153,9 @@ namespace AttendanceApp
                     DatabaseFacade.Instance.GetGroups().Clear();
                     DatabaseFacade.Instance.GetDisciplines().Clear();
                     DatabaseFacade.Instance.GetUsers().Clear();
+                    DatabaseFacade.Instance.GetAttendanceRecords().Clear();
+                    DatabaseFacade.Instance.GetGrades().Clear();
+                    DatabaseFacade.Instance.Save();
 
                     MessageBox.Show("База данных очищена!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                     Application.Current.Shutdown();

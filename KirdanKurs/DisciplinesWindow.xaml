@@ -67,8 +67,8 @@
         <Grid Grid.Row="0" Margin="0,0,0,15">
             <TextBlock Text="Дисциплины" FontSize="24" FontWeight="Bold" Foreground="#6D2331" VerticalAlignment="Center"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <Button x:Name="AddBtn" Content="+ Добавить" Style="{StaticResource ActionButton}" Margin="0" Click="AddBtn_Click"/>
-                <Button x:Name="SaveBtn" Content="💾 Сохранить изменения" Style="{StaticResource ActionButton}" Click="SaveBtn_Click"/>
+                <Button x:Name="AddBtn" Content="Добавить" Style="{StaticResource ActionButton}" Margin="0" Click="AddBtn_Click"/>
+                <Button x:Name="SaveBtn" Content="Сохранить изменения" Style="{StaticResource ActionButton}" Click="SaveBtn_Click"/>
             </StackPanel>
         </Grid>
 
@@ -110,6 +110,14 @@
                     </DataGridComboBoxColumn>
                     <DataGridTextColumn Header="Преподаватель" Binding="{Binding Teacher}" Width="180"/>
                     <DataGridTextColumn Header="Часы" Binding="{Binding Hours}" Width="70"/>
+                    <DataGridComboBoxColumn Header="Вид контроля" SelectedItemBinding="{Binding ControlType}" Width="120">
+                        <DataGridComboBoxColumn.ItemsSource>
+                            <x:Array Type="{x:Type sys:String}" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                <sys:String>Зачёт</sys:String>
+                                <sys:String>Экзамен</sys:String>
+                            </x:Array>
+                        </DataGridComboBoxColumn.ItemsSource>
+                    </DataGridComboBoxColumn>
                     <DataGridTemplateColumn Header="Действия" Width="100">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

@@ -42,6 +42,9 @@
 
                     <TextBlock Text="Смена пароля" FontSize="18" FontWeight="SemiBold" Foreground="#333" Margin="0,0,0,15"/>
 
+                    <TextBlock Text="Старый пароль" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="TxtOldPassword" Height="35" Padding="8,5" BorderBrush="#E5D5D8" Margin="0,0,0,10"/>
+
                     <TextBlock Text="Новый пароль" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
                     <PasswordBox x:Name="TxtNewPassword" Height="35" Padding="8,5" BorderBrush="#E5D5D8" Margin="0,0,0,10"/>
 
@@ -70,7 +73,7 @@
                     <TextBlock Text="Учет посещаемости и успеваемости студентов колледжа" FontSize="14" Foreground="#333" HorizontalAlignment="Center" Margin="0,5,0,20"/>
 
                     <TextBlock Text="Исполнитель: Кирдан С.В." FontSize="14" Foreground="#333" HorizontalAlignment="Center"/>
-                    <TextBlock Text="" FontSize="14" Foreground="#333" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                    <TextBlock Text="Версия: 1.0.0" FontSize="14" Foreground="#333" HorizontalAlignment="Center" Margin="0,5,0,0"/>
                 </StackPanel>
             </TabItem>
         </TabControl>

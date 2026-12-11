@@ -6,63 +6,56 @@ using System.Windows.Controls;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Логика взаимодействия для окна дисциплин.
+    /// Логика взаимодействия для окна дисциплин
     /// </summary>
     public partial class DisciplinesWindow : Window
     {
-        /// <summary>
-        /// Инициализирует окно дисциплин.
-        /// </summary>
         public DisciplinesWindow()
         {
             InitializeComponent();
             UpdateGrid();
+
+            if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role != "Администратор")
+            {
+                if (AddBtn != null) AddBtn.Visibility = Visibility.Collapsed;
+                if (SaveBtn != null) SaveBtn.Visibility = Visibility.Collapsed;
+                if (DisciplinesDataGrid != null)
+                {
+                    DisciplinesDataGrid.IsReadOnly = true;
+                    DisciplinesDataGrid.CanUserAddRows = false;
+                }
+            }
         }
 
-        /// <summary>
-        /// Обновляет таблицу дисциплин.
-        /// </summary>
         private void UpdateGrid()
         {
             DisciplinesDataGrid.ItemsSource = null;
             DisciplinesDataGrid.ItemsSource = DatabaseFacade.Instance.GetDisciplines();
         }
 
-        /// <summary>
-        /// Добавляет новую дисциплину.
-        /// </summary>
         private void AddBtn_Click(object sender, RoutedEventArgs e)
         {
-            try
-            {
-                var newItem = new Discipline { Id = DatabaseFacade.Instance.GetDisciplines().Count + 1, Code = "Новый код", Name = "Название", Category = "МДК", Teacher = "ФИО", Hours = 0 };
-                DatabaseFacade.Instance.GetDisciplines().Add(newItem);
-                UpdateGrid();
+            var newItem = new Discipline { Id = DatabaseFacade.Instance.GetDisciplines().Count + 1, Code = "Новый код", Name = "Название", Category = "МДК", Teacher = "ФИО", Hours = 0, ControlType = "Зачёт" };
+            DatabaseFacade.Instance.GetDisciplines().Add(newItem);
+            DatabaseFacade.Instance.Save();
+            UpdateGrid();
 
-                DisciplinesDataGrid.SelectedItem = newItem;
-                DisciplinesDataGrid.ScrollIntoView(newItem);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Ошибка при добавлении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+            DisciplinesDataGrid.SelectedItem = newItem;
+            DisciplinesDataGrid.ScrollIntoView(newItem);
         }
 
-        /// <summary>
-        /// Сохраняет изменения в таблице.
-        /// </summary>
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
             DisciplinesDataGrid.CommitEdit();
             DisciplinesDataGrid.CommitEdit();
-            MessageBox.Show("Данные успешно сохранены в общую базу!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+            DatabaseFacade.Instance.Save();
+            MessageBox.Show("Данные успешно сохранены!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        /// <summary>
-        /// Включает режим редактирования для выбранной дисциплины.
-        /// </summary>
         private void EditBtn_Click(object sender, RoutedEventArgs e)
         {
+            if (DatabaseFacade.Instance.CurrentUser?.Role != "Администратор") return;
+
             var btn = sender as Button;
             if (btn?.DataContext is Discipline item)
             {
@@ -72,32 +65,22 @@ namespace AttendanceApp
             }
         }
 
-        /// <summary>
-        /// Удаляет выбранную дисциплину.
-        /// </summary>
         private void DeleteBtn_Click(object sender, RoutedEventArgs e)
         {
+            if (DatabaseFacade.Instance.CurrentUser?.Role != "Администратор") return;
+
             var btn = sender as Button;
             if (btn?.DataContext is Discipline item)
             {
                 if (MessageBox.Show($"Удалить \"{item.Name}\"?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 {
-                    try
-                    {
-                        DatabaseFacade.Instance.GetDisciplines().Remove(item);
-                        UpdateGrid();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Ошибка при удалении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
+                    DatabaseFacade.Instance.GetDisciplines().Remove(item);
+                    DatabaseFacade.Instance.Save();
+                    UpdateGrid();
                 }
             }
         }
 
-        /// <summary>
-        /// Фильтрует дисциплины по категории.
-        /// </summary>
         private void Filter_Click(object sender, RoutedEventArgs e)
         {
             var btn = sender as Button;
@@ -109,9 +92,6 @@ namespace AttendanceApp
                 DisciplinesDataGrid.ItemsSource = DatabaseFacade.Instance.GetDisciplines().Where(d => d.Category == category).ToList();
         }
 
-        /// <summary>
-        /// Выполняет поиск по дисциплинам.
-        /// </summary>
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             string searchText = SearchTextBox.Text?.ToLower() ?? "";

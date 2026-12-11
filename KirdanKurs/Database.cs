@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Модель пользователя системы.
+    /// Пользователь системы
     /// </summary>
     public class User
     {
@@ -17,7 +17,7 @@ namespace AttendanceApp
     }
 
     /// <summary>
-    /// Модель учебной группы.
+    /// Учебная группа
     /// </summary>
     public class Group
     {
@@ -30,7 +30,7 @@ namespace AttendanceApp
     }
 
     /// <summary>
-    /// Модель студента.
+    /// Студент
     /// </summary>
     public class Student
     {
@@ -44,7 +44,7 @@ namespace AttendanceApp
     }
 
     /// <summary>
-    /// Модель учебной дисциплины.
+    ///Учебные дисциплины
     /// </summary>
     public class Discipline
     {
@@ -54,10 +54,11 @@ namespace AttendanceApp
         public string Category { get; set; } = string.Empty;
         public string Teacher { get; set; } = string.Empty;
         public int Hours { get; set; }
+        public string ControlType { get; set; } = "Зачёт";
     }
 
     /// <summary>
-    /// Модель записи о посещаемости.
+    ///Записи о посещаемости
     /// </summary>
     public class AttendanceRecord
     {
@@ -70,7 +71,7 @@ namespace AttendanceApp
     }
 
     /// <summary>
-    /// Модель оценки студента.
+    ///Оценки студента
     /// </summary>
     public class Grade
     {
@@ -82,7 +83,7 @@ namespace AttendanceApp
     }
 
     /// <summary>
-    /// Паттерн Хранитель. Сохраняет и восстанавливает состояние данных.
+    /// Сохраняет и восстанавливает состояние данных
     /// </summary>
     public class DataMemento
     {

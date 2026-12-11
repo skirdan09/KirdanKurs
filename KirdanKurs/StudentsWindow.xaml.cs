@@ -6,13 +6,10 @@ using System.Windows.Controls;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Логика взаимодействия для окна справочника студентов.
+    /// Логика взаимодействия для окна справочника студентов
     /// </summary>
     public partial class StudentsWindow : Window
     {
-        /// <summary>
-        /// Инициализирует окно студентов и настраивает права доступа.
-        /// </summary>
         public StudentsWindow()
         {
             InitializeComponent();
@@ -20,13 +17,15 @@ namespace AttendanceApp
 
             if (CmbGroupFilter.Items.Count > 0) CmbGroupFilter.SelectedIndex = 0;
 
-            if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role == "Студент")
+            if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role != "Администратор")
             {
                 ActionPanel.Visibility = Visibility.Collapsed;
                 StudentsDataGrid.IsReadOnly = true;
-
+            }
+            else
+            {
                 var studentGroup = DatabaseFacade.Instance.GetGroups().FirstOrDefault(g => g.Name == DatabaseFacade.Instance.CurrentUser.GroupName);
-                if (studentGroup != null)
+                if (studentGroup != null && DatabaseFacade.Instance.CurrentUser.Role == "Студент")
                 {
                     CmbGroupFilter.ItemsSource = new System.Collections.Generic.List<Group> { studentGroup };
                     CmbGroupFilter.SelectedIndex = 0;
@@ -35,9 +34,6 @@ namespace AttendanceApp
             }
         }
 
-        /// <summary>
-        /// Фильтрует список студентов по выбранной группе.
-        /// </summary>
         private void CmbGroupFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (CmbGroupFilter.SelectedItem is Group selectedGroup)
@@ -46,9 +42,6 @@ namespace AttendanceApp
             }
         }
 
-        /// <summary>
-        /// Добавляет нового студента в базу данных.
-        /// </summary>
         private void AddBtn_Click(object sender, RoutedEventArgs e)
         {
             if (CmbGroupFilter.SelectedItem is Group selectedGroup)
@@ -62,17 +55,15 @@ namespace AttendanceApp
                     Status = "Обучается"
                 };
                 DatabaseFacade.Instance.AddStudent(newStudent);
-                CmbGroupFilter_SelectionChanged(null, null);
+                CmbGroupFilter_SelectionChanged(null!, null!);
             }
         }
 
-        /// <summary>
-        /// Сохраняет изменения в таблице студентов.
-        /// </summary>
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
             StudentsDataGrid.CommitEdit();
             StudentsDataGrid.CommitEdit();
+            DatabaseFacade.Instance.Save();
             MessageBox.Show("Изменения сохранены!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }

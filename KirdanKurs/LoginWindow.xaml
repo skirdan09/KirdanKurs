@@ -15,15 +15,13 @@
                 <TextBlock Text="Добро пожаловать" FontSize="28" FontWeight="Bold" Foreground="#6D2331" HorizontalAlignment="Center"/>
                 <TextBlock Text="Войдите в систему учета" FontSize="14" Foreground="#888" HorizontalAlignment="Center" Margin="0,5,0,30"/>
 
-                <TextBlock Text="Логин (ФИО преподавателя)" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                <TextBox x:Name="TxtLogin" Height="40" Padding="10,8" BorderBrush="#E5D5D8" FontSize="15" Margin="0,0,0,15"/>
+                <StackPanel x:Name="LoginPanel">
+                    <TextBlock Text="Логин" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtLogin" Height="40" Padding="10,8" BorderBrush="#E5D5D8" FontSize="15" Margin="0,0,0,15"/>
+                </StackPanel>
 
                 <TextBlock Text="Пароль" Foreground="#555" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                <Grid Margin="0,0,0,15">
-                    <PasswordBox x:Name="TxtPassword" Height="40" Padding="10,8,40,8" BorderBrush="#E5D5D8" FontSize="15"/>
-                    <TextBox x:Name="TxtPasswordVisible" Height="40" Padding="10,8,40,8" BorderBrush="#E5D5D8" FontSize="15" Visibility="Collapsed"/>
-                    <Button x:Name="BtnTogglePassword" Content="👁" Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="BtnTogglePassword_Click"/>
-                </Grid>
+                <PasswordBox x:Name="TxtPassword" Height="40" Padding="10,8" BorderBrush="#E5D5D8" FontSize="15" Margin="0,0,0,15"/>
 
                 <CheckBox x:Name="ChkRememberMe" Content="Запомнить меня" Foreground="#555" FontSize="14" Margin="0,0,0,15"/>
 
@@ -31,6 +29,7 @@
                 <ComboBox x:Name="CmbRole" Height="40" FontSize="15" Margin="0,0,0,15" VerticalContentAlignment="Center" SelectionChanged="CmbRole_SelectionChanged">
                     <ComboBoxItem Content="Преподаватель" IsSelected="True"/>
                     <ComboBoxItem Content="Студент"/>
+                    <ComboBoxItem Content="Администратор"/>
                 </ComboBox>
 
                 <StackPanel x:Name="GroupPanel" Visibility="Collapsed" Margin="0,0,0,15">

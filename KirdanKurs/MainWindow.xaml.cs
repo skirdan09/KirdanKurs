@@ -11,7 +11,7 @@ namespace AttendanceApp
     public partial class MainWindow : Window
     {
         /// <summary>
-        /// Инициализирует главное окно и загружает данные
+        /// Инициализирует главное окно
         /// </summary>
         public MainWindow()
         {
@@ -134,6 +134,19 @@ namespace AttendanceApp
                     TxtStat4Value.Text = "0%";
                 }
                 TxtStat4Name.Text = "Посещаемость";
+                /// <summary>
+                /// Поиск куратора для студента
+                /// <summary>
+                var group = DatabaseFacade.Instance.GetGroups().FirstOrDefault(g => g.Name == DatabaseFacade.Instance.CurrentUser.GroupName);
+                if (group != null && !string.IsNullOrEmpty(group.Curator))
+                {
+                    TxtCurator.Visibility = Visibility.Visible;
+                    TxtCurator.Text = $"Ваш куратор: {group.Curator}";
+                }
+                else
+                {
+                    TxtCurator.Visibility = Visibility.Collapsed;
+                }
             }
             else
             {
@@ -146,6 +159,7 @@ namespace AttendanceApp
                 TeacherQuickActions.Visibility = Visibility.Visible;
                 StudentQuickActions.Visibility = Visibility.Collapsed;
                 TeacherBottomPanel.Visibility = Visibility.Visible;
+                TxtCurator.Visibility = Visibility.Collapsed;
 
                 TxtStatsTitle.Text = "Краткая статистика";
                 TxtStat1Name.Text = "Студентов";
@@ -292,7 +306,7 @@ namespace AttendanceApp
     }
 
     /// <summary>
-    /// Для отображения данных об успеваемости на главном экране
+    ///Для отображения данных об успеваемости
     /// </summary>
     public class StudentGradeViewModel
     {

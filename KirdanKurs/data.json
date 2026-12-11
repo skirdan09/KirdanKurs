@@ -1,0 +1,1907 @@
+﻿{
+  "Groups": [
+    {
+      "Id": 1,
+      "Name": "3ПК1",
+      "Course": 3,
+      "Specialty": "Программирование",
+      "Curator": "Иванова А.П."
+    },
+    {
+      "Id": 2,
+      "Name": "3ПК2",
+      "Course": 3,
+      "Specialty": "Программирование",
+      "Curator": "Петров С.И."
+    },
+    {
+      "Id": 3,
+      "Name": "3СА1",
+      "Course": 3,
+      "Specialty": "Системное администрирование",
+      "Curator": "Сидорова Е.В."
+    },
+    {
+      "Id": 4,
+      "Name": "3СА3",
+      "Course": 3,
+      "Specialty": "Системное администрирование",
+      "Curator": "Козлов Д.А."
+    },
+    {
+      "Id": 5,
+      "Name": "3ВБ1",
+      "Course": 3,
+      "Specialty": "Веб-разработка",
+      "Curator": "Смирнов В.В."
+    },
+    {
+      "Id": 6,
+      "Name": "3ВБ3",
+      "Course": 3,
+      "Specialty": "Веб-разработка",
+      "Curator": "Федоров А.А."
+    },
+    {
+      "Id": 7,
+      "Name": "1ПК1",
+      "Course": 1,
+      "Specialty": "Программирование",
+      "Curator": "Николаева О.М."
+    },
+    {
+      "Id": 8,
+      "Name": "1БУ1",
+      "Course": 1,
+      "Specialty": "Бухгалтерский учет",
+      "Curator": "Михайлова Т.Н."
+    },
+    {
+      "Id": 9,
+      "Name": "2БД1",
+      "Course": 2,
+      "Specialty": "Банковское дело",
+      "Curator": "Кузнецов А.С."
+    }
+  ],
+  "Students": [
+    {
+      "Id": 1,
+      "FullName": "Попов А.П.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-12-08T00:00:00",
+      "Contact": "+7 (900) 000-00-00",
+      "Status": "Студент"
+    },
+    {
+      "Id": 2,
+      "FullName": "Лебедев С.А.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-12-07T00:00:00",
+      "Contact": "+7 (900) 000-00-01",
+      "Status": "Студент"
+    },
+    {
+      "Id": 3,
+      "FullName": "Сидоров Е.И.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-12-06T00:00:00",
+      "Contact": "+7 (900) 000-00-02",
+      "Status": "Студент"
+    },
+    {
+      "Id": 4,
+      "FullName": "Лебедев М.А.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-12-05T00:00:00",
+      "Contact": "+7 (900) 000-00-03",
+      "Status": "Студент"
+    },
+    {
+      "Id": 5,
+      "FullName": "Петров К.Д.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-12-04T00:00:00",
+      "Contact": "+7 (900) 000-00-04",
+      "Status": "Студент"
+    },
+    {
+      "Id": 6,
+      "FullName": "Петров А.А.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-12-03T00:00:00",
+      "Contact": "+7 (900) 000-00-05",
+      "Status": "Студент"
+    },
+    {
+      "Id": 7,
+      "FullName": "Лебедев Д.М.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-12-02T00:00:00",
+      "Contact": "+7 (900) 000-00-06",
+      "Status": "Студент"
+    },
+    {
+      "Id": 8,
+      "FullName": "Соколов П.М.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-12-01T00:00:00",
+      "Contact": "+7 (900) 000-00-07",
+      "Status": "Студент"
+    },
+    {
+      "Id": 9,
+      "FullName": "Алексеев А.С.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-11-30T00:00:00",
+      "Contact": "+7 (900) 000-00-08",
+      "Status": "Студент"
+    },
+    {
+      "Id": 10,
+      "FullName": "Михайлов С.И.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-11-29T00:00:00",
+      "Contact": "+7 (900) 000-00-09",
+      "Status": "Студент"
+    },
+    {
+      "Id": 11,
+      "FullName": "Сидоров Д.П.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-11-28T00:00:00",
+      "Contact": "+7 (900) 000-00-10",
+      "Status": "Студент"
+    },
+    {
+      "Id": 12,
+      "FullName": "Михайлов И.И.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-11-27T00:00:00",
+      "Contact": "+7 (900) 000-00-11",
+      "Status": "Студент"
+    },
+    {
+      "Id": 13,
+      "FullName": "Федоров А.А.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-11-26T00:00:00",
+      "Contact": "+7 (900) 000-00-12",
+      "Status": "Студент"
+    },
+    {
+      "Id": 14,
+      "FullName": "Кузнецов А.В.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-11-25T00:00:00",
+      "Contact": "+7 (900) 000-00-13",
+      "Status": "Студент"
+    },
+    {
+      "Id": 15,
+      "FullName": "Кузнецов М.А.",
+      "GroupId": 1,
+      "GroupName": "3ПК1",
+      "BirthDate": "2008-11-24T00:00:00",
+      "Contact": "+7 (900) 000-00-14",
+      "Status": "Студент"
+    },
+    {
+      "Id": 16,
+      "FullName": "Сидоров А.П.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-23T00:00:00",
+      "Contact": "+7 (900) 000-00-15",
+      "Status": "Студент"
+    },
+    {
+      "Id": 17,
+      "FullName": "Иванов И.А.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-22T00:00:00",
+      "Contact": "+7 (900) 000-00-16",
+      "Status": "Студент"
+    },
+    {
+      "Id": 18,
+      "FullName": "Алексеев С.И.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-21T00:00:00",
+      "Contact": "+7 (900) 000-00-17",
+      "Status": "Студент"
+    },
+    {
+      "Id": 19,
+      "FullName": "Сидоров И.А.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-20T00:00:00",
+      "Contact": "+7 (900) 000-00-18",
+      "Status": "Отчислен"
+    },
+    {
+      "Id": 20,
+      "FullName": "Соколов И.В.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-19T00:00:00",
+      "Contact": "+7 (900) 000-00-19",
+      "Status": "Студент"
+    },
+    {
+      "Id": 21,
+      "FullName": "Соколов Е.А.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-18T00:00:00",
+      "Contact": "+7 (900) 000-00-20",
+      "Status": "Студент"
+    },
+    {
+      "Id": 22,
+      "FullName": "Васильев Е.Е.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-17T00:00:00",
+      "Contact": "+7 (900) 000-00-21",
+      "Status": "Студент"
+    },
+    {
+      "Id": 23,
+      "FullName": "Петров Д.К.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-16T00:00:00",
+      "Contact": "+7 (900) 000-00-22",
+      "Status": "Студент"
+    },
+    {
+      "Id": 24,
+      "FullName": "Соколов С.И.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-15T00:00:00",
+      "Contact": "+7 (900) 000-00-23",
+      "Status": "Студент"
+    },
+    {
+      "Id": 25,
+      "FullName": "Волков А.Н.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-14T00:00:00",
+      "Contact": "+7 (900) 000-00-24",
+      "Status": "Студент"
+    },
+    {
+      "Id": 26,
+      "FullName": "Иванов И.А.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-13T00:00:00",
+      "Contact": "+7 (900) 000-00-25",
+      "Status": "Студент"
+    },
+    {
+      "Id": 27,
+      "FullName": "Михайлов Е.И.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-12T00:00:00",
+      "Contact": "+7 (900) 000-00-26",
+      "Status": "Студент"
+    },
+    {
+      "Id": 28,
+      "FullName": "Сидоров М.А.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-11T00:00:00",
+      "Contact": "+7 (900) 000-00-27",
+      "Status": "Студент"
+    },
+    {
+      "Id": 29,
+      "FullName": "Петров Д.М.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-10T00:00:00",
+      "Contact": "+7 (900) 000-00-28",
+      "Status": "Студент"
+    },
+    {
+      "Id": 30,
+      "FullName": "Соколов А.П.",
+      "GroupId": 2,
+      "GroupName": "3ПК2",
+      "BirthDate": "2008-11-09T00:00:00",
+      "Contact": "+7 (900) 000-00-29",
+      "Status": "Студент"
+    },
+    {
+      "Id": 31,
+      "FullName": "Иванов С.И.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-11-08T00:00:00",
+      "Contact": "+7 (900) 000-00-30",
+      "Status": "Студент"
+    },
+    {
+      "Id": 32,
+      "FullName": "Морозов И.К.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-11-07T00:00:00",
+      "Contact": "+7 (900) 000-00-31",
+      "Status": "Студент"
+    },
+    {
+      "Id": 33,
+      "FullName": "Иванов И.М.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-11-06T00:00:00",
+      "Contact": "+7 (900) 000-00-32",
+      "Status": "Студент"
+    },
+    {
+      "Id": 34,
+      "FullName": "Морозов И.А.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-11-05T00:00:00",
+      "Contact": "+7 (900) 000-00-33",
+      "Status": "Студент"
+    },
+    {
+      "Id": 35,
+      "FullName": "Сидоров А.Е.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-11-04T00:00:00",
+      "Contact": "+7 (900) 000-00-34",
+      "Status": "Студент"
+    },
+    {
+      "Id": 36,
+      "FullName": "Кузнецов А.М.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-11-03T00:00:00",
+      "Contact": "+7 (900) 000-00-35",
+      "Status": "Студент"
+    },
+    {
+      "Id": 37,
+      "FullName": "Иванов С.И.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-11-02T00:00:00",
+      "Contact": "+7 (900) 000-00-36",
+      "Status": "Студент"
+    },
+    {
+      "Id": 38,
+      "FullName": "Смирнов Н.М.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-11-01T00:00:00",
+      "Contact": "+7 (900) 000-00-37",
+      "Status": "Отчислен"
+    },
+    {
+      "Id": 39,
+      "FullName": "Лебедев А.К.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-10-31T00:00:00",
+      "Contact": "+7 (900) 000-00-38",
+      "Status": "Студент"
+    },
+    {
+      "Id": 40,
+      "FullName": "Лебедев И.С.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-10-30T00:00:00",
+      "Contact": "+7 (900) 000-00-39",
+      "Status": "Студент"
+    },
+    {
+      "Id": 41,
+      "FullName": "Михайлов К.В.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-10-29T00:00:00",
+      "Contact": "+7 (900) 000-00-40",
+      "Status": "Студент"
+    },
+    {
+      "Id": 42,
+      "FullName": "Михайлов А.В.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-10-28T00:00:00",
+      "Contact": "+7 (900) 000-00-41",
+      "Status": "Студент"
+    },
+    {
+      "Id": 43,
+      "FullName": "Кузнецов Е.И.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-10-27T00:00:00",
+      "Contact": "+7 (900) 000-00-42",
+      "Status": "Студент"
+    },
+    {
+      "Id": 44,
+      "FullName": "Петров Н.Е.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-10-26T00:00:00",
+      "Contact": "+7 (900) 000-00-43",
+      "Status": "Студент"
+    },
+    {
+      "Id": 45,
+      "FullName": "Смирнов Е.Н.",
+      "GroupId": 3,
+      "GroupName": "3СА1",
+      "BirthDate": "2008-10-25T00:00:00",
+      "Contact": "+7 (900) 000-00-44",
+      "Status": "Студент"
+    },
+    {
+      "Id": 46,
+      "FullName": "Лебедев И.Е.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-24T00:00:00",
+      "Contact": "+7 (900) 000-00-45",
+      "Status": "Студент"
+    },
+    {
+      "Id": 47,
+      "FullName": "Иванов И.Н.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-23T00:00:00",
+      "Contact": "+7 (900) 000-00-46",
+      "Status": "Студент"
+    },
+    {
+      "Id": 48,
+      "FullName": "Морозов М.И.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-22T00:00:00",
+      "Contact": "+7 (900) 000-00-47",
+      "Status": "Студент"
+    },
+    {
+      "Id": 49,
+      "FullName": "Федоров Н.А.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-21T00:00:00",
+      "Contact": "+7 (900) 000-00-48",
+      "Status": "Студент"
+    },
+    {
+      "Id": 50,
+      "FullName": "Федоров Е.С.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-20T00:00:00",
+      "Contact": "+7 (900) 000-00-49",
+      "Status": "Студент"
+    },
+    {
+      "Id": 51,
+      "FullName": "Соколов А.М.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-19T00:00:00",
+      "Contact": "+7 (900) 000-00-50",
+      "Status": "Студент"
+    },
+    {
+      "Id": 52,
+      "FullName": "Новиков В.В.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-18T00:00:00",
+      "Contact": "+7 (900) 000-00-51",
+      "Status": "Студент"
+    },
+    {
+      "Id": 53,
+      "FullName": "Михайлов Е.И.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-17T00:00:00",
+      "Contact": "+7 (900) 000-00-52",
+      "Status": "Студент"
+    },
+    {
+      "Id": 54,
+      "FullName": "Михайлов М.А.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-16T00:00:00",
+      "Contact": "+7 (900) 000-00-53",
+      "Status": "Студент"
+    },
+    {
+      "Id": 55,
+      "FullName": "Морозов С.М.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-15T00:00:00",
+      "Contact": "+7 (900) 000-00-54",
+      "Status": "Студент"
+    },
+    {
+      "Id": 56,
+      "FullName": "Кузнецов М.А.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-14T00:00:00",
+      "Contact": "+7 (900) 000-00-55",
+      "Status": "Студент"
+    },
+    {
+      "Id": 57,
+      "FullName": "Васильев Е.С.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-13T00:00:00",
+      "Contact": "+7 (900) 000-00-56",
+      "Status": "Отчислен"
+    },
+    {
+      "Id": 58,
+      "FullName": "Васильев С.С.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-12T00:00:00",
+      "Contact": "+7 (900) 000-00-57",
+      "Status": "Студент"
+    },
+    {
+      "Id": 59,
+      "FullName": "Федоров Е.В.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-11T00:00:00",
+      "Contact": "+7 (900) 000-00-58",
+      "Status": "Студент"
+    },
+    {
+      "Id": 60,
+      "FullName": "Лебедев К.И.",
+      "GroupId": 4,
+      "GroupName": "3СА3",
+      "BirthDate": "2008-10-10T00:00:00",
+      "Contact": "+7 (900) 000-00-59",
+      "Status": "Студент"
+    },
+    {
+      "Id": 61,
+      "FullName": "Петров М.А.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-10-09T00:00:00",
+      "Contact": "+7 (900) 000-00-60",
+      "Status": "Студент"
+    },
+    {
+      "Id": 62,
+      "FullName": "Лебедев И.С.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-10-08T00:00:00",
+      "Contact": "+7 (900) 000-00-61",
+      "Status": "Студент"
+    },
+    {
+      "Id": 63,
+      "FullName": "Смирнов В.К.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-10-07T00:00:00",
+      "Contact": "+7 (900) 000-00-62",
+      "Status": "Студент"
+    },
+    {
+      "Id": 64,
+      "FullName": "Новиков К.В.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-10-06T00:00:00",
+      "Contact": "+7 (900) 000-00-63",
+      "Status": "Студент"
+    },
+    {
+      "Id": 65,
+      "FullName": "Иванов И.А.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-10-05T00:00:00",
+      "Contact": "+7 (900) 000-00-64",
+      "Status": "Студент"
+    },
+    {
+      "Id": 66,
+      "FullName": "Морозов А.С.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-10-04T00:00:00",
+      "Contact": "+7 (900) 000-00-65",
+      "Status": "Студент"
+    },
+    {
+      "Id": 67,
+      "FullName": "Морозов В.М.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-10-03T00:00:00",
+      "Contact": "+7 (900) 000-00-66",
+      "Status": "Студент"
+    },
+    {
+      "Id": 68,
+      "FullName": "Лебедев С.В.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-10-02T00:00:00",
+      "Contact": "+7 (900) 000-00-67",
+      "Status": "Студент"
+    },
+    {
+      "Id": 69,
+      "FullName": "Кузнецов П.М.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-10-01T00:00:00",
+      "Contact": "+7 (900) 000-00-68",
+      "Status": "Студент"
+    },
+    {
+      "Id": 70,
+      "FullName": "Петров В.Д.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-09-30T00:00:00",
+      "Contact": "+7 (900) 000-00-69",
+      "Status": "Студент"
+    },
+    {
+      "Id": 71,
+      "FullName": "Кузнецов А.Н.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-09-29T00:00:00",
+      "Contact": "+7 (900) 000-00-70",
+      "Status": "Студент"
+    },
+    {
+      "Id": 72,
+      "FullName": "Алексеев М.С.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-09-28T00:00:00",
+      "Contact": "+7 (900) 000-00-71",
+      "Status": "Студент"
+    },
+    {
+      "Id": 73,
+      "FullName": "Новиков С.М.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-09-27T00:00:00",
+      "Contact": "+7 (900) 000-00-72",
+      "Status": "Студент"
+    },
+    {
+      "Id": 74,
+      "FullName": "Лебедев С.В.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-09-26T00:00:00",
+      "Contact": "+7 (900) 000-00-73",
+      "Status": "Студент"
+    },
+    {
+      "Id": 75,
+      "FullName": "Михайлов Д.С.",
+      "GroupId": 5,
+      "GroupName": "3ВБ1",
+      "BirthDate": "2008-09-25T00:00:00",
+      "Contact": "+7 (900) 000-00-74",
+      "Status": "Студент"
+    },
+    {
+      "Id": 76,
+      "FullName": "Васильев А.М.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-24T00:00:00",
+      "Contact": "+7 (900) 000-00-75",
+      "Status": "Отчислен"
+    },
+    {
+      "Id": 77,
+      "FullName": "Смирнов А.М.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-23T00:00:00",
+      "Contact": "+7 (900) 000-00-76",
+      "Status": "Студент"
+    },
+    {
+      "Id": 78,
+      "FullName": "Иванов В.Н.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-22T00:00:00",
+      "Contact": "+7 (900) 000-00-77",
+      "Status": "Студент"
+    },
+    {
+      "Id": 79,
+      "FullName": "Новиков С.И.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-21T00:00:00",
+      "Contact": "+7 (900) 000-00-78",
+      "Status": "Студент"
+    },
+    {
+      "Id": 80,
+      "FullName": "Иванов П.А.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-20T00:00:00",
+      "Contact": "+7 (900) 000-00-79",
+      "Status": "Студент"
+    },
+    {
+      "Id": 81,
+      "FullName": "Сидоров А.С.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-19T00:00:00",
+      "Contact": "+7 (900) 000-00-80",
+      "Status": "Студент"
+    },
+    {
+      "Id": 82,
+      "FullName": "Петров М.С.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-18T00:00:00",
+      "Contact": "+7 (900) 000-00-81",
+      "Status": "Студент"
+    },
+    {
+      "Id": 83,
+      "FullName": "Попов К.П.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-17T00:00:00",
+      "Contact": "+7 (900) 000-00-82",
+      "Status": "Студент"
+    },
+    {
+      "Id": 84,
+      "FullName": "Иванов А.С.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-16T00:00:00",
+      "Contact": "+7 (900) 000-00-83",
+      "Status": "Студент"
+    },
+    {
+      "Id": 85,
+      "FullName": "Сидоров И.А.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-15T00:00:00",
+      "Contact": "+7 (900) 000-00-84",
+      "Status": "Студент"
+    },
+    {
+      "Id": 86,
+      "FullName": "Морозов С.Е.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-14T00:00:00",
+      "Contact": "+7 (900) 000-00-85",
+      "Status": "Студент"
+    },
+    {
+      "Id": 87,
+      "FullName": "Иванов А.А.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-13T00:00:00",
+      "Contact": "+7 (900) 000-00-86",
+      "Status": "Студент"
+    },
+    {
+      "Id": 88,
+      "FullName": "Алексеев Н.Н.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-12T00:00:00",
+      "Contact": "+7 (900) 000-00-87",
+      "Status": "Студент"
+    },
+    {
+      "Id": 89,
+      "FullName": "Морозов П.И.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-11T00:00:00",
+      "Contact": "+7 (900) 000-00-88",
+      "Status": "Студент"
+    },
+    {
+      "Id": 90,
+      "FullName": "Смирнов А.С.",
+      "GroupId": 6,
+      "GroupName": "3ВБ3",
+      "BirthDate": "2008-09-10T00:00:00",
+      "Contact": "+7 (900) 000-00-89",
+      "Status": "Студент"
+    },
+    {
+      "Id": 91,
+      "FullName": "Лебедев В.И.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-12-08T00:00:00",
+      "Contact": "+7 (900) 000-00-90",
+      "Status": "Студент"
+    },
+    {
+      "Id": 92,
+      "FullName": "Морозов М.Н.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-12-07T00:00:00",
+      "Contact": "+7 (900) 000-00-91",
+      "Status": "Студент"
+    },
+    {
+      "Id": 93,
+      "FullName": "Новиков К.С.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-12-06T00:00:00",
+      "Contact": "+7 (900) 000-00-92",
+      "Status": "Студент"
+    },
+    {
+      "Id": 94,
+      "FullName": "Кузнецов П.И.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-12-05T00:00:00",
+      "Contact": "+7 (900) 000-00-93",
+      "Status": "Студент"
+    },
+    {
+      "Id": 95,
+      "FullName": "Федоров А.А.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-12-04T00:00:00",
+      "Contact": "+7 (900) 000-00-94",
+      "Status": "Отчислен"
+    },
+    {
+      "Id": 96,
+      "FullName": "Федоров М.Е.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-12-03T00:00:00",
+      "Contact": "+7 (900) 000-00-95",
+      "Status": "Студент"
+    },
+    {
+      "Id": 97,
+      "FullName": "Петров А.А.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-12-02T00:00:00",
+      "Contact": "+7 (900) 000-00-96",
+      "Status": "Студент"
+    },
+    {
+      "Id": 98,
+      "FullName": "Кузнецов М.К.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-12-01T00:00:00",
+      "Contact": "+7 (900) 000-00-97",
+      "Status": "Студент"
+    },
+    {
+      "Id": 99,
+      "FullName": "Васильев М.А.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-11-30T00:00:00",
+      "Contact": "+7 (900) 000-00-98",
+      "Status": "Студент"
+    },
+    {
+      "Id": 100,
+      "FullName": "Алексеев И.Д.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-11-29T00:00:00",
+      "Contact": "+7 (900) 000-00-99",
+      "Status": "Студент"
+    },
+    {
+      "Id": 101,
+      "FullName": "Кузнецов К.М.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-11-28T00:00:00",
+      "Contact": "+7 (900) 000-01-00",
+      "Status": "Студент"
+    },
+    {
+      "Id": 102,
+      "FullName": "Морозов М.А.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-11-27T00:00:00",
+      "Contact": "+7 (900) 000-01-01",
+      "Status": "Студент"
+    },
+    {
+      "Id": 103,
+      "FullName": "Михайлов М.Е.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-11-26T00:00:00",
+      "Contact": "+7 (900) 000-01-02",
+      "Status": "Студент"
+    },
+    {
+      "Id": 104,
+      "FullName": "Морозов В.К.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-11-25T00:00:00",
+      "Contact": "+7 (900) 000-01-03",
+      "Status": "Студент"
+    },
+    {
+      "Id": 105,
+      "FullName": "Алексеев В.С.",
+      "GroupId": 7,
+      "GroupName": "1ПК1",
+      "BirthDate": "2010-11-24T00:00:00",
+      "Contact": "+7 (900) 000-01-04",
+      "Status": "Студент"
+    },
+    {
+      "Id": 106,
+      "FullName": "Волков С.Е.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-23T00:00:00",
+      "Contact": "+7 (900) 000-01-05",
+      "Status": "Студент"
+    },
+    {
+      "Id": 107,
+      "FullName": "Федоров М.Е.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-22T00:00:00",
+      "Contact": "+7 (900) 000-01-06",
+      "Status": "Студент"
+    },
+    {
+      "Id": 108,
+      "FullName": "Федоров И.М.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-21T00:00:00",
+      "Contact": "+7 (900) 000-01-07",
+      "Status": "Студент"
+    },
+    {
+      "Id": 109,
+      "FullName": "Соколов Е.И.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-20T00:00:00",
+      "Contact": "+7 (900) 000-01-08",
+      "Status": "Студент"
+    },
+    {
+      "Id": 110,
+      "FullName": "Попов А.А.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-19T00:00:00",
+      "Contact": "+7 (900) 000-01-09",
+      "Status": "Студент"
+    },
+    {
+      "Id": 111,
+      "FullName": "Иванов С.К.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-18T00:00:00",
+      "Contact": "+7 (900) 000-01-10",
+      "Status": "Студент"
+    },
+    {
+      "Id": 112,
+      "FullName": "Кузнецов И.К.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-17T00:00:00",
+      "Contact": "+7 (900) 000-01-11",
+      "Status": "Студент"
+    },
+    {
+      "Id": 113,
+      "FullName": "Соколов К.Е.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-16T00:00:00",
+      "Contact": "+7 (900) 000-01-12",
+      "Status": "Студент"
+    },
+    {
+      "Id": 114,
+      "FullName": "Попов К.А.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-15T00:00:00",
+      "Contact": "+7 (900) 000-01-13",
+      "Status": "Отчислен"
+    },
+    {
+      "Id": 115,
+      "FullName": "Иванов Н.Е.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-14T00:00:00",
+      "Contact": "+7 (900) 000-01-14",
+      "Status": "Студент"
+    },
+    {
+      "Id": 116,
+      "FullName": "Федоров Е.М.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-13T00:00:00",
+      "Contact": "+7 (900) 000-01-15",
+      "Status": "Студент"
+    },
+    {
+      "Id": 117,
+      "FullName": "Сидоров Е.А.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-12T00:00:00",
+      "Contact": "+7 (900) 000-01-16",
+      "Status": "Студент"
+    },
+    {
+      "Id": 118,
+      "FullName": "Волков И.В.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-11T00:00:00",
+      "Contact": "+7 (900) 000-01-17",
+      "Status": "Студент"
+    },
+    {
+      "Id": 119,
+      "FullName": "Попов А.М.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-10T00:00:00",
+      "Contact": "+7 (900) 000-01-18",
+      "Status": "Студент"
+    },
+    {
+      "Id": 120,
+      "FullName": "Сидоров К.А.",
+      "GroupId": 8,
+      "GroupName": "1БУ1",
+      "BirthDate": "2010-11-09T00:00:00",
+      "Contact": "+7 (900) 000-01-19",
+      "Status": "Студент"
+    },
+    {
+      "Id": 121,
+      "FullName": "Смирнов С.М.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-12-08T00:00:00",
+      "Contact": "+7 (900) 000-01-20",
+      "Status": "Студент"
+    },
+    {
+      "Id": 122,
+      "FullName": "Васильев В.И.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-12-07T00:00:00",
+      "Contact": "+7 (900) 000-01-21",
+      "Status": "Студент"
+    },
+    {
+      "Id": 123,
+      "FullName": "Волков Н.Д.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-12-06T00:00:00",
+      "Contact": "+7 (900) 000-01-22",
+      "Status": "Студент"
+    },
+    {
+      "Id": 124,
+      "FullName": "Сидоров М.Н.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-12-05T00:00:00",
+      "Contact": "+7 (900) 000-01-23",
+      "Status": "Студент"
+    },
+    {
+      "Id": 125,
+      "FullName": "Федоров А.Н.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-12-04T00:00:00",
+      "Contact": "+7 (900) 000-01-24",
+      "Status": "Студент"
+    },
+    {
+      "Id": 126,
+      "FullName": "Кузнецов В.Е.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-12-03T00:00:00",
+      "Contact": "+7 (900) 000-01-25",
+      "Status": "Студент"
+    },
+    {
+      "Id": 127,
+      "FullName": "Иванов М.А.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-12-02T00:00:00",
+      "Contact": "+7 (900) 000-01-26",
+      "Status": "Студент"
+    },
+    {
+      "Id": 128,
+      "FullName": "Федоров П.Д.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-12-01T00:00:00",
+      "Contact": "+7 (900) 000-01-27",
+      "Status": "Студент"
+    },
+    {
+      "Id": 129,
+      "FullName": "Иванов П.А.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-11-30T00:00:00",
+      "Contact": "+7 (900) 000-01-28",
+      "Status": "Студент"
+    },
+    {
+      "Id": 130,
+      "FullName": "Смирнов С.Н.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-11-29T00:00:00",
+      "Contact": "+7 (900) 000-01-29",
+      "Status": "Студент"
+    },
+    {
+      "Id": 131,
+      "FullName": "Сидоров А.Е.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-11-28T00:00:00",
+      "Contact": "+7 (900) 000-01-30",
+      "Status": "Студент"
+    },
+    {
+      "Id": 132,
+      "FullName": "Михайлов С.И.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-11-27T00:00:00",
+      "Contact": "+7 (900) 000-01-31",
+      "Status": "Студент"
+    },
+    {
+      "Id": 133,
+      "FullName": "Морозов К.И.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-11-26T00:00:00",
+      "Contact": "+7 (900) 000-01-32",
+      "Status": "Отчислен"
+    },
+    {
+      "Id": 134,
+      "FullName": "Сидоров А.С.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-11-25T00:00:00",
+      "Contact": "+7 (900) 000-01-33",
+      "Status": "Студент"
+    },
+    {
+      "Id": 135,
+      "FullName": "Лебедев А.В.",
+      "GroupId": 9,
+      "GroupName": "2БД1",
+      "BirthDate": "2009-11-24T00:00:00",
+      "Contact": "+7 (900) 000-01-34",
+      "Status": "Студент"
+    }
+  ],
+  "Disciplines": [
+    {
+      "Id": 1,
+      "Code": "ОП.01",
+      "Name": "Экономика организации",
+      "Category": "Общепрофессиональные",
+      "Teacher": "Иванова А.П.",
+      "Hours": 120
+    },
+    {
+      "Id": 2,
+      "Code": "ОП.02",
+      "Name": "Статистика",
+      "Category": "Общепрофессиональные",
+      "Teacher": "Петров С.И.",
+      "Hours": 90
+    },
+    {
+      "Id": 3,
+      "Code": "ОП.03",
+      "Name": "Менеджмент",
+      "Category": "Общепрофессиональные",
+      "Teacher": "Сидорова Е.В.",
+      "Hours": 108
+    },
+    {
+      "Id": 4,
+      "Code": "МДК.01.01",
+      "Name": "Разработка программных модулей",
+      "Category": "МДК",
+      "Teacher": "Козлов Д.А.",
+      "Hours": 250
+    },
+    {
+      "Id": 5,
+      "Code": "МДК.01.02",
+      "Name": "Системное программирование",
+      "Category": "МДК",
+      "Teacher": "Смирнов В.В.",
+      "Hours": 180
+    },
+    {
+      "Id": 6,
+      "Code": "МДК.03.01",
+      "Name": "Разработка мобильных приложений",
+      "Category": "МДК",
+      "Teacher": "Федоров А.А.",
+      "Hours": 160
+    },
+    {
+      "Id": 7,
+      "Code": "ЕН.01",
+      "Name": "Математика",
+      "Category": "Общеобразовательные",
+      "Teacher": "Николаева О.М.",
+      "Hours": 150
+    },
+    {
+      "Id": 8,
+      "Code": "ОГСЭ.01",
+      "Name": "Основы философии",
+      "Category": "Общеобразовательные",
+      "Teacher": "Михайлова Т.Н.",
+      "Hours": 48
+    },
+    {
+      "Id": 9,
+      "Code": "ОП.04",
+      "Name": "Базы данных",
+      "Category": "Общепрофессиональные",
+      "Teacher": "Кузнецов А.С.",
+      "Hours": 130
+    },
+    {
+      "Id": 10,
+      "Code": "ОП.05",
+      "Name": "ООП",
+      "Category": "Общепрофессиональные",
+      "Teacher": "Морозов Д.Д.",
+      "Hours": 110
+    },
+    {
+      "Id": 11,
+      "Code": "ЕН.02",
+      "Name": "Информатика",
+      "Category": "Общеобразовательные",
+      "Teacher": "Федоров А.А.",
+      "Hours": 140
+    },
+    {
+      "Id": 12,
+      "Code": "МДК.02.01",
+      "Name": "Web-технологии",
+      "Category": "МДК",
+      "Teacher": "Соколова Е.Ю.",
+      "Hours": 200
+    },
+    {
+      "Id": 13,
+      "Code": "ОГСЭ.02",
+      "Name": "История",
+      "Category": "Общеобразовательные",
+      "Teacher": "Васильев П.П.",
+      "Hours": 56
+    },
+    {
+      "Id": 14,
+      "Code": "МДК.04.01",
+      "Name": "Тестирование ПО",
+      "Category": "МДК",
+      "Teacher": "Дмитриев О.К.",
+      "Hours": 120
+    }
+  ],
+  "Users": [],
+  "AttendanceRecords": [
+    {
+      "Id": 1,
+      "StudentId": 1,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2002555+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 2,
+      "StudentId": 2,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2061753+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 3,
+      "StudentId": 3,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2070778+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 4,
+      "StudentId": 4,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2146448+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 5,
+      "StudentId": 5,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2210253+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 6,
+      "StudentId": 6,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2265081+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 7,
+      "StudentId": 7,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2314507+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 8,
+      "StudentId": 8,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.237761+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 9,
+      "StudentId": 9,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2439517+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 10,
+      "StudentId": 10,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2505213+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 11,
+      "StudentId": 11,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2563174+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 12,
+      "StudentId": 12,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2623658+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 13,
+      "StudentId": 13,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2683784+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 14,
+      "StudentId": 14,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.2743041+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 15,
+      "StudentId": 15,
+      "DisciplineId": 8,
+      "Date": "2026-12-08T11:03:11.280505+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 16,
+      "StudentId": 1,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.3632601+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 17,
+      "StudentId": 2,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.3730881+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 18,
+      "StudentId": 3,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.3739294+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 19,
+      "StudentId": 4,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.3813598+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 20,
+      "StudentId": 5,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.3875254+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 21,
+      "StudentId": 6,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.3938103+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 22,
+      "StudentId": 7,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.4001072+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 23,
+      "StudentId": 8,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.405846+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 24,
+      "StudentId": 9,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.4120503+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 25,
+      "StudentId": 10,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.4178358+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 26,
+      "StudentId": 11,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.4241421+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 27,
+      "StudentId": 12,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.4299755+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 28,
+      "StudentId": 13,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.4355157+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 29,
+      "StudentId": 14,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.4418941+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 30,
+      "StudentId": 15,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:10:47.4479218+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 31,
+      "StudentId": 1,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6133243+05:00",
+      "Topic": "",
+      "Status": 3
+    },
+    {
+      "Id": 32,
+      "StudentId": 2,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6230886+05:00",
+      "Topic": "",
+      "Status": 1
+    },
+    {
+      "Id": 33,
+      "StudentId": 3,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6238937+05:00",
+      "Topic": "",
+      "Status": 2
+    },
+    {
+      "Id": 34,
+      "StudentId": 4,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6319643+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 35,
+      "StudentId": 5,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6389868+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 36,
+      "StudentId": 6,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6459882+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 37,
+      "StudentId": 7,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6528063+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 38,
+      "StudentId": 8,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6589158+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 39,
+      "StudentId": 9,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6655782+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 40,
+      "StudentId": 10,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6717047+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 41,
+      "StudentId": 11,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6786559+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 42,
+      "StudentId": 12,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6849813+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 43,
+      "StudentId": 13,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6926486+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 44,
+      "StudentId": 14,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.6990235+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 45,
+      "StudentId": 15,
+      "DisciplineId": 10,
+      "Date": "2026-12-08T11:37:31.705709+05:00",
+      "Topic": "",
+      "Status": 0
+    },
+    {
+      "Id": 46,
+      "StudentId": 1,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4121879+05:00",
+      "Topic": "Философия",
+      "Status": 1
+    },
+    {
+      "Id": 47,
+      "StudentId": 2,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4233372+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 48,
+      "StudentId": 3,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4242846+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 49,
+      "StudentId": 4,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4314107+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 50,
+      "StudentId": 5,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4384171+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 51,
+      "StudentId": 6,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4448629+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 52,
+      "StudentId": 7,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4516568+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 53,
+      "StudentId": 8,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4576911+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 54,
+      "StudentId": 9,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4643106+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 55,
+      "StudentId": 10,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4711431+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 56,
+      "StudentId": 11,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.476654+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 57,
+      "StudentId": 12,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4831479+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 58,
+      "StudentId": 13,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.4977506+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 59,
+      "StudentId": 14,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.5050288+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    },
+    {
+      "Id": 60,
+      "StudentId": 15,
+      "DisciplineId": 10,
+      "Date": "2026-12-09T14:11:44.5117211+05:00",
+      "Topic": "Философия",
+      "Status": 0
+    }
+  ],
+  "Grades": [
+    {
+      "Id": 1,
+      "StudentId": 1,
+      "DisciplineId": 1,
+      "Value": 5,
+      "Date": "2026-10-11T00:00:00",
+      "Kind": "Экзамен"
+    },
+    {
+      "Id": 2,
+      "StudentId": 31,
+      "DisciplineId": 1,
+      "Value": 4,
+      "Date": "2026-10-10T00:00:00",
+      "Kind": "Экзамен"
+    },
+    {
+      "Id": 3,
+      "StudentId": 2,
+      "DisciplineId": 1,
+      "Value": 2,
+      "Date": "2026-11-12T00:00:00",
+      "Kind": "Экзамен"
+    }
+  ]
+}
