@@ -6,12 +6,12 @@ using System.Windows;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Логика взаимодействия для главного окна
+    /// Логика взаимодействия для главного окна.
     /// </summary>
     public partial class MainWindow : Window
     {
         /// <summary>
-        /// Инициализирует главное окно
+        /// Инициализирует главное окно.
         /// </summary>
         public MainWindow()
         {
@@ -22,7 +22,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Обновляет текущую дату и время
+        /// Обновляет текущую дату и время.
         /// </summary>
         private void UpdateDate()
         {
@@ -32,7 +32,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Загружает данные об успеваемости в таблицы должников и отличников
+        /// Загружает данные об успеваемости в таблицы должников и отличников.
         /// </summary>
         private void LoadGradesData()
         {
@@ -83,7 +83,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Применяет правила интерфейса в зависимости от роли пользователя
+        /// Применяет правила интерфейса в зависимости от роли пользователя.
         /// </summary>
         private void ApplyRoleRules()
         {
@@ -134,9 +134,7 @@ namespace AttendanceApp
                     TxtStat4Value.Text = "0%";
                 }
                 TxtStat4Name.Text = "Посещаемость";
-                /// <summary>
-                /// Поиск куратора для студента
-                /// <summary>
+
                 var group = DatabaseFacade.Instance.GetGroups().FirstOrDefault(g => g.Name == DatabaseFacade.Instance.CurrentUser.GroupName);
                 if (group != null && !string.IsNullOrEmpty(group.Curator))
                 {
@@ -174,7 +172,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Закрывает приложение
+        /// Закрывает приложение.
         /// </summary>
         private void Exit_Click(object sender, RoutedEventArgs e)
         {
@@ -182,7 +180,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно студентов
+        /// Открывает окно студентов.
         /// </summary>
         private void BtnStudents_Click(object sender, RoutedEventArgs e)
         {
@@ -200,7 +198,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно групп
+        /// Открывает окно групп.
         /// </summary>
         private void BtnGroups_Click(object sender, RoutedEventArgs e)
         {
@@ -218,7 +216,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно дисциплин
+        /// Открывает окно дисциплин.
         /// </summary>
         private void BtnDisciplines_Click(object sender, RoutedEventArgs e)
         {
@@ -236,7 +234,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно посещаемости
+        /// Открывает окно посещаемости.
         /// </summary>
         private void BtnAttendance_Click(object sender, RoutedEventArgs e)
         {
@@ -253,7 +251,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно настроек
+        /// Открывает окно настроек.
         /// </summary>
         private void BtnSettings_Click(object sender, RoutedEventArgs e)
         {
@@ -270,7 +268,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно успеваемости
+        /// Открывает окно успеваемости.
         /// </summary>
         private void BtnGrades_Click(object sender, RoutedEventArgs e)
         {
@@ -288,7 +286,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Открывает окно расписания занятий
+        /// Открывает окно расписания занятий.
         /// </summary>
         private void BtnSchedule_Click(object sender, RoutedEventArgs e)
         {
@@ -303,10 +301,27 @@ namespace AttendanceApp
                 MessageBox.Show($"Ошибка при открытии расписания: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        /// <summary>
+        /// Открывает окно отчётов.
+        /// </summary>
+        private void BtnReports_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var win = new ReportsWindow();
+                win.Owner = this;
+                win.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при открытии отчётов: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
     }
 
     /// <summary>
-    ///Для отображения данных об успеваемости
+    /// Модель для отображения данных об успеваемости.
     /// </summary>
     public class StudentGradeViewModel
     {

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -8,14 +7,14 @@ using System.Windows.Controls;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Логика взаимодействия для окна расписания
+    /// Логика взаимодействия для окна расписания.
     /// </summary>
     public partial class ScheduleWindow : Window
     {
         private string[] _daysOfWeek = { "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота" };
 
         /// <summary>
-        /// Инициализирует окно расписания и заполняет список групп
+        /// Инициализирует окно расписания и заполняет список групп.
         /// </summary>
         public ScheduleWindow()
         {
@@ -31,6 +30,7 @@ namespace AttendanceApp
                     CmbGroup.SelectedIndex = 0;
                     CmbGroup.IsEnabled = false;
                 }
+                if (BtnRefresh != null) BtnRefresh.Visibility = Visibility.Collapsed;
             }
             else
             {
@@ -39,7 +39,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Обрабатывает смену выбранной группы и обновляет расписание
+        /// Обрабатывает смену выбранной группы и обновляет расписание.
         /// </summary>
         private void CmbGroup_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -47,7 +47,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Обрабатывает нажатие на кнопку обновления расписания
+        /// Обрабатывает нажатие на кнопку обновления расписания.
         /// </summary>
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
@@ -55,29 +55,19 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Генерирует расписание на текущую неделю для выбранной группы
-        /// Использует дату начала недели как начальное число чтобы расписание не менялось до следующего понедельника
+        /// Генерирует расписание на текущую неделю для выбранной группы.
         /// </summary>
         private void GenerateScheduleForSelectedGroup()
         {
             if (CmbGroup.SelectedItem is not Group selectedGroup) return;
 
-            /// <summary>
-            /// Получаем дату понедельника текущей недели
-            /// <summary>
             DateTime today = DateTime.Today;
             int diff = (7 + (today.DayOfWeek - DayOfWeek.Monday)) % 7;
             DateTime monday = today.AddDays(-diff);
 
-            /// <summary>
-            /// Формируем начальное число  на основе даты и названия группы
-            /// <summary>
             int seed = monday.Year * 10000 + monday.Month * 100 + monday.Day + selectedGroup.Name.GetHashCode();
             var rnd = new Random(seed);
 
-            /// <summary>
-            /// Обновляем заголовок с датами недели
-            /// <summary>
             TxtWeekInfo.Text = $"Неделя с {monday:dd.MM.yyyy} по {monday.AddDays(5):dd.MM.yyyy}";
 
             ScheduleGrid.Children.Clear();
@@ -102,16 +92,12 @@ namespace AttendanceApp
                 ScheduleGrid.Children.Add(dayLabel);
 
                 var daySchedule = new List<string>();
-                /// <summary>
-                /// Кол-во пар от 2 до 4
-                /// <summary>
                 int pairCount = rnd.Next(2, 5);
 
                 for (int j = 0; j < pairCount; j++)
                 {
                     var discipline = availableDisciplines[rnd.Next(availableDisciplines.Count)];
                     string room = $"Ауд. {rnd.Next(100, 500)}";
-
                     daySchedule.Add($"{j + 1}. {discipline.Name} ({discipline.Teacher}) — {room}");
                 }
 
@@ -135,7 +121,7 @@ namespace AttendanceApp
         }
 
         /// <summary>
-        /// Возвращает список дисциплин, соответствующих специальности группы
+        /// Возвращает список дисциплин, соответствующих специальности группы.
         /// </summary>
         private List<Discipline> GetDisciplinesForGroup(string groupName)
         {

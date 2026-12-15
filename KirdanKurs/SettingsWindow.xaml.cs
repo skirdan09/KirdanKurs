@@ -2,21 +2,14 @@
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using Microsoft.Win32;
 
 namespace AttendanceApp
 {
-    /// <summary>
-    /// Логика взаимодействия для окна настроек
-    /// </summary>
     public partial class SettingsWindow : Window
     {
         private bool _isPasswordVisible = false;
         private string _realPassword = string.Empty;
 
-        /// <summary>
-        /// Инициализирует окно настроек
-        /// </summary>
         public SettingsWindow()
         {
             InitializeComponent();
@@ -24,9 +17,6 @@ namespace AttendanceApp
             ApplyRoleRules();
         }
 
-        /// <summary>
-        /// Скрывает вкладку "База данных" для всех, кроме администратора
-        /// </summary>
         private void ApplyRoleRules()
         {
             if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role != "Администратор")
@@ -35,9 +25,6 @@ namespace AttendanceApp
             }
         }
 
-        /// <summary>
-        /// Загружает информацию о текущем пользователе
-        /// </summary>
         private void LoadCurrentUserInfo()
         {
             if (DatabaseFacade.Instance.CurrentUser != null)
@@ -45,40 +32,19 @@ namespace AttendanceApp
                 TxtCurrentLogin.Text = DatabaseFacade.Instance.CurrentUser.Login;
 
                 var user = DatabaseFacade.Instance.GetUsers().FirstOrDefault(u => u.Login == DatabaseFacade.Instance.CurrentUser.Login);
-                if (user != null)
-                {
-                    _realPassword = user.Password;
-                }
-                else
-                {
-                    _realPassword = DatabaseFacade.Instance.CurrentUser.Password;
-                }
+                _realPassword = user != null ? user.Password : DatabaseFacade.Instance.CurrentUser.Password;
 
                 TxtCurrentPassword.Text = new string('*', _realPassword.Length);
                 _isPasswordVisible = false;
             }
         }
 
-        /// <summary>
-        /// Переключает видимость пароля
-        /// </summary>
         private void ToggleCurrentPassword_Click(object sender, RoutedEventArgs e)
         {
             _isPasswordVisible = !_isPasswordVisible;
-
-            if (_isPasswordVisible)
-            {
-                TxtCurrentPassword.Text = _realPassword;
-            }
-            else
-            {
-                TxtCurrentPassword.Text = new string('*', _realPassword.Length);
-            }
+            TxtCurrentPassword.Text = _isPasswordVisible ? _realPassword : new string('*', _realPassword.Length);
         }
 
-        /// <summary>
-        /// Проверяет старый пароль и сохраняет новый
-        /// </summary>
         private void ChangePassword_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -137,61 +103,9 @@ namespace AttendanceApp
             }
         }
 
-        /// <summary>
-        /// Очищает все данные после подтверждения
-        /// </summary>
         private void ClearDb_Click(object sender, RoutedEventArgs e)
         {
-            var result = MessageBox.Show("Вы уверены, что хотите удалить ВСЕ данные? Это действие необратимо.",
-                                         "Подтверждение очистки", MessageBoxButton.YesNo, MessageBoxImage.Warning);
-
-            if (result == MessageBoxResult.Yes)
-            {
-                try
-                {
-                    DatabaseFacade.Instance.GetStudents().Clear();
-                    DatabaseFacade.Instance.GetGroups().Clear();
-                    DatabaseFacade.Instance.GetDisciplines().Clear();
-                    DatabaseFacade.Instance.GetUsers().Clear();
-                    DatabaseFacade.Instance.GetAttendanceRecords().Clear();
-                    DatabaseFacade.Instance.GetGrades().Clear();
-                    DatabaseFacade.Instance.Save();
-
-                    MessageBox.Show("База данных очищена!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-                    Application.Current.Shutdown();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Ошибка при очистке: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Загружает данные из выбранного JSON-файла и перезапускает приложение
-        /// </summary>
-        private void LoadDb_Click(object sender, RoutedEventArgs e)
-        {
-            var openFileDialog = new OpenFileDialog
-            {
-                Filter = "JSON файлы (*.json)|*.json|Все файлы (*.*)|*.*",
-                Title = "Выберите файл базы данных"
-            };
-
-            if (openFileDialog.ShowDialog() == true)
-            {
-                try
-                {
-                    DatabaseFacade.Instance.LoadStateFromFile(openFileDialog.FileName);
-                    MessageBox.Show("База данных успешно загружена! Приложение будет перезапущено.", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-                    System.Diagnostics.Process.Start(Application.ResourceAssembly.Location);
-                    Application.Current.Shutdown();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Ошибка при загрузке: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
+            MessageBox.Show("Для очистки выполните SQL-запрос в SSMS.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

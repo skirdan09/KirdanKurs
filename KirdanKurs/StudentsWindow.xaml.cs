@@ -10,6 +10,9 @@ namespace AttendanceApp
     /// </summary>
     public partial class StudentsWindow : Window
     {
+        /// <summary>
+        /// Инициализирует окно студентов и настраивает права доступа
+        /// </summary>
         public StudentsWindow()
         {
             InitializeComponent();
@@ -17,23 +20,31 @@ namespace AttendanceApp
 
             if (CmbGroupFilter.Items.Count > 0) CmbGroupFilter.SelectedIndex = 0;
 
-            if (DatabaseFacade.Instance.CurrentUser != null && DatabaseFacade.Instance.CurrentUser.Role != "Администратор")
+            var currentUser = DatabaseFacade.Instance.CurrentUser;
+
+            if (currentUser == null || currentUser.Role != "Администратор")
             {
+               
                 ActionPanel.Visibility = Visibility.Collapsed;
                 StudentsDataGrid.IsReadOnly = true;
-            }
-            else
-            {
-                var studentGroup = DatabaseFacade.Instance.GetGroups().FirstOrDefault(g => g.Name == DatabaseFacade.Instance.CurrentUser.GroupName);
-                if (studentGroup != null && DatabaseFacade.Instance.CurrentUser.Role == "Студент")
+                if (ActionsColumn != null) ActionsColumn.Visibility = Visibility.Collapsed;
+
+                if (currentUser != null && currentUser.Role == "Студент")
                 {
-                    CmbGroupFilter.ItemsSource = new System.Collections.Generic.List<Group> { studentGroup };
-                    CmbGroupFilter.SelectedIndex = 0;
-                    CmbGroupFilter.IsEnabled = false;
+                    var studentGroup = DatabaseFacade.Instance.GetGroups().FirstOrDefault(g => g.Name == currentUser.GroupName);
+                    if (studentGroup != null)
+                    {
+                        CmbGroupFilter.ItemsSource = new System.Collections.Generic.List<Group> { studentGroup };
+                        CmbGroupFilter.SelectedIndex = 0;
+                        CmbGroupFilter.IsEnabled = false;
+                    }
                 }
             }
         }
 
+        /// <summary>
+        /// Фильтрует список студентов по выбранной группе
+        /// </summary>
         private void CmbGroupFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (CmbGroupFilter.SelectedItem is Group selectedGroup)
@@ -42,8 +53,13 @@ namespace AttendanceApp
             }
         }
 
+        /// <summary>
+        /// Добавляет нового студента (только администратор)
+        /// </summary>
         private void AddBtn_Click(object sender, RoutedEventArgs e)
         {
+            if (DatabaseFacade.Instance.CurrentUser?.Role != "Администратор") return;
+
             if (CmbGroupFilter.SelectedItem is Group selectedGroup)
             {
                 var newStudent = new Student
@@ -59,8 +75,31 @@ namespace AttendanceApp
             }
         }
 
+        /// <summary>
+        /// Удаляет выбранного студента (только администратор)
+        /// </summary>
+        private void DeleteBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (DatabaseFacade.Instance.CurrentUser?.Role != "Администратор") return;
+
+            var btn = sender as Button;
+            if (btn?.DataContext is Student student)
+            {
+                if (MessageBox.Show($"Удалить студента {student.FullName}?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                {
+                    DatabaseFacade.Instance.DeleteStudent(student);
+                    CmbGroupFilter_SelectionChanged(null!, null!);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Сохраняет изменения в таблице (только администратор)
+        /// </summary>
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
+            if (DatabaseFacade.Instance.CurrentUser?.Role != "Администратор") return;
+
             StudentsDataGrid.CommitEdit();
             StudentsDataGrid.CommitEdit();
             DatabaseFacade.Instance.Save();

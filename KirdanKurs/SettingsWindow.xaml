@@ -58,12 +58,9 @@
             <TabItem x:Name="DbTab" Header="База данных">
                 <StackPanel Margin="20">
                     <TextBlock Text="Управление данными" FontSize="18" FontWeight="SemiBold" Foreground="#333" Margin="0,0,0,15"/>
-                    <TextBlock Text="Очистка базы данных удалит всех студентов, группы и записи о посещаемости. Загрузка базы данных заменит текущие данные данными из выбранного файла." Foreground="#888" TextWrapping="Wrap" Margin="0,0,0,20"/>
+                    <TextBlock Text="Очистка базы данных удалит всех студентов, группы и записи о посещаемости." Foreground="#888" TextWrapping="Wrap" Margin="0,0,0,20"/>
 
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="Очистить базу данных" Background="#8A2F41" Foreground="White" BorderThickness="0" Padding="15,10" Width="200" HorizontalAlignment="Left" Cursor="Hand" Click="ClearDb_Click" Margin="0,0,10,0"/>
-                        <Button Content="Загрузить базу данных" Background="#6D2331" Foreground="White" BorderThickness="0" Padding="15,10" Width="200" HorizontalAlignment="Left" Cursor="Hand" Click="LoadDb_Click"/>
-                    </StackPanel>
+                    <Button Content="Очистить базу данных" Background="#8A2F41" Foreground="White" BorderThickness="0" Padding="15,10" Width="200" HorizontalAlignment="Left" Cursor="Hand" Click="ClearDb_Click"/>
                 </StackPanel>
             </TabItem>
 

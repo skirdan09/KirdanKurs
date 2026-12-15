@@ -19,7 +19,7 @@
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
             <TextBlock Text="Группа:" Foreground="#555" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
             <ComboBox x:Name="CmbGroup" Width="200" Height="35" SelectionChanged="CmbGroup_SelectionChanged" DisplayMemberPath="Name" VerticalContentAlignment="Center"/>
-            <Button Content="Посмотреть расписание" Background="#6D2331" Foreground="White" BorderThickness="0" Padding="15,8" Margin="20,0,0,0" Cursor="Hand" Click="Refresh_Click"/>
+            <Button x:Name="BtnRefresh" Content="Посмотреть расписание" Background="#6D2331" Foreground="White" BorderThickness="0" Padding="15,8" Margin="20,0,0,0" Cursor="Hand" Click="Refresh_Click"/>
         </StackPanel>
 
         <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="15">
@@ -32,14 +32,6 @@
                         <ColumnDefinition Width="120"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
                 </Grid>
             </ScrollViewer>
         </Border>

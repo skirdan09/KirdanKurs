@@ -1,173 +1,250 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
+using Microsoft.Data.SqlClient;
 
 namespace AttendanceApp
 {
     /// <summary>
-    ///Предоставляет упрощенный интерфейс для работы с данными
+    /// Работа с базой данных SQL Server.
     /// </summary>
     public class DatabaseFacade
     {
         private static DatabaseFacade? _instance;
-        private readonly string _dataFilePath = "data.json";
-        private DataMemento _memento;
+        private readonly string _connectionString = @"Server=(localdb)\MSSQLLocalDB;Database=KirdanKurs;Trusted_Connection=True;TrustServerCertificate=True;";
 
         public static DatabaseFacade Instance => _instance ??= new DatabaseFacade();
 
-        private DatabaseFacade()
-        {
-            var loaded = DataMemento.LoadFromFile(_dataFilePath);
-            _memento = loaded ?? new DataMemento();
+        private DatabaseFacade() { }
 
-            if (_memento.Groups.Count == 0)
+        public List<Group> GetGroups()
+        {
+            var list = new List<Group>();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("SELECT Id, Name, Course, Specialty, Curator FROM Groups", conn);
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
             {
-                InitializeDefaultData();
-                SaveState();
+                list.Add(new Group
+                {
+                    Id = r.GetInt32(0),
+                    Name = r.GetString(1),
+                    Course = r.GetInt32(2),
+                    Specialty = r.IsDBNull(3) ? "" : r.GetString(3),
+                    Curator = r.IsDBNull(4) ? "" : r.GetString(4)
+                });
             }
+            return list;
         }
 
-        public List<Group> GetGroups() => _memento.Groups;
-        public List<Student> GetStudents() => _memento.Students;
-        public List<Discipline> GetDisciplines() => _memento.Disciplines;
-        public List<User> GetUsers() => _memento.Users;
-        public List<Grade> GetGrades() => _memento.Grades;
-        public List<AttendanceRecord> GetAttendanceRecords() => _memento.AttendanceRecords;
-        public User? CurrentUser { get; set; }
-
-        public string GetGroupName(int groupId) => _memento.Groups.Find(g => g.Id == groupId)?.Name ?? "Неизвестно";
-
-        public List<string> GetAllTeacherNames()
+        public List<Student> GetStudents()
         {
-            return _memento.Disciplines.Select(d => d.Teacher).Where(t => !string.IsNullOrWhiteSpace(t)).Distinct().ToList();
+            var list = new List<Student>();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("SELECT Id, FullName, GroupId, BirthDate, Contact, Status FROM Students", conn);
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                list.Add(new Student
+                {
+                    Id = r.GetInt32(0),
+                    FullName = r.GetString(1),
+                    GroupId = r.IsDBNull(2) ? 0 : r.GetInt32(2),
+                    BirthDate = r.IsDBNull(3) ? DateTime.MinValue : r.GetDateTime(3),
+                    Contact = r.IsDBNull(4) ? "" : r.GetString(4),
+                    Status = r.IsDBNull(5) ? "" : r.GetString(5)
+                });
+            }
+            return list;
+        }
+
+        public List<Discipline> GetDisciplines()
+        {
+            var list = new List<Discipline>();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("SELECT Id, Code, Name, Category, Teacher, Hours, ControlType FROM Disciplines", conn);
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                list.Add(new Discipline
+                {
+                    Id = r.GetInt32(0),
+                    Code = r.IsDBNull(1) ? "" : r.GetString(1),
+                    Name = r.GetString(2),
+                    Category = r.IsDBNull(3) ? "" : r.GetString(3),
+                    Teacher = r.IsDBNull(4) ? "" : r.GetString(4),
+                    Hours = r.IsDBNull(5) ? 0 : r.GetInt32(5),
+                    ControlType = r.IsDBNull(6) ? "" : r.GetString(6)
+                });
+            }
+            return list;
+        }
+
+        public List<User> GetUsers()
+        {
+            var list = new List<User>();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("SELECT Login, Password, Role, GroupName FROM Users", conn);
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                list.Add(new User
+                {
+                    Login = r.GetString(0),
+                    Password = r.GetString(1),
+                    Role = r.GetString(2),
+                    GroupName = r.IsDBNull(3) ? "" : r.GetString(3)
+                });
+            }
+            return list;
+        }
+
+        public List<AttendanceRecord> GetAttendanceRecords()
+        {
+            var list = new List<AttendanceRecord>();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("SELECT Id, StudentId, DisciplineId, Date, Topic, Status FROM AttendanceRecords", conn);
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                list.Add(new AttendanceRecord
+                {
+                    Id = r.GetInt32(0),
+                    StudentId = r.GetInt32(1),
+                    DisciplineId = r.GetInt32(2),
+                    Date = r.GetDateTime(3),
+                    Topic = r.IsDBNull(4) ? "" : r.GetString(4),
+                    Status = r.GetInt32(5)
+                });
+            }
+            return list;
+        }
+
+        public List<Grade> GetGrades()
+        {
+            var list = new List<Grade>();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("SELECT Id, StudentId, DisciplineId, Value, Date FROM Grades", conn);
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                list.Add(new Grade
+                {
+                    Id = r.GetInt32(0),
+                    StudentId = r.GetInt32(1),
+                    DisciplineId = r.GetInt32(2),
+                    Value = r.GetInt32(3),
+                    Date = r.GetDateTime(4)
+                });
+            }
+            return list;
         }
 
         public void AddStudent(Student student)
         {
-            if (student == null) throw new ArgumentNullException(nameof(student));
-            student.Id = _memento.Students.Count > 0 ? _memento.Students.Max(s => s.Id) + 1 : 1;
-            _memento.Students.Add(student);
-            SaveState();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand(
+                "INSERT INTO Students (FullName, GroupId, BirthDate, Contact, Status) OUTPUT INSERTED.Id VALUES (@FullName, @GroupId, @BirthDate, @Contact, @Status)", conn);
+            cmd.Parameters.AddWithValue("@FullName", student.FullName);
+            cmd.Parameters.AddWithValue("@GroupId", student.GroupId);
+            cmd.Parameters.AddWithValue("@BirthDate", student.BirthDate);
+            cmd.Parameters.AddWithValue("@Contact", student.Contact);
+            cmd.Parameters.AddWithValue("@Status", student.Status);
+            student.Id = (int)cmd.ExecuteScalar()!;
         }
 
         public void DeleteStudent(Student student)
         {
-            if (student == null) throw new ArgumentNullException(nameof(student));
-            _memento.Students.Remove(student);
-            SaveState();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("DELETE FROM Students WHERE Id = @Id", conn);
+            cmd.Parameters.AddWithValue("@Id", student.Id);
+            cmd.ExecuteNonQuery();
         }
 
         public void AddGroup(Group group)
         {
-            if (group == null) throw new ArgumentNullException(nameof(group));
-            group.Id = _memento.Groups.Count > 0 ? _memento.Groups.Max(g => g.Id) + 1 : 1;
-            _memento.Groups.Add(group);
-            SaveState();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand(
+                "INSERT INTO Groups (Name, Course, Specialty, Curator) OUTPUT INSERTED.Id VALUES (@Name, @Course, @Specialty, @Curator)", conn);
+            cmd.Parameters.AddWithValue("@Name", group.Name);
+            cmd.Parameters.AddWithValue("@Course", group.Course);
+            cmd.Parameters.AddWithValue("@Specialty", group.Specialty);
+            cmd.Parameters.AddWithValue("@Curator", group.Curator);
+            group.Id = (int)cmd.ExecuteScalar()!;
         }
 
         public void DeleteGroup(Group group)
         {
-            if (group == null) throw new ArgumentNullException(nameof(group));
-            _memento.Groups.Remove(group);
-            SaveState();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("DELETE FROM Groups WHERE Id = @Id", conn);
+            cmd.Parameters.AddWithValue("@Id", group.Id);
+            cmd.ExecuteNonQuery();
         }
 
         public void AddAttendance(AttendanceRecord record)
         {
-            if (record == null) throw new ArgumentNullException(nameof(record));
-            record.Id = _memento.AttendanceRecords.Count > 0 ? _memento.AttendanceRecords.Max(a => a.Id) + 1 : 1;
-            _memento.AttendanceRecords.Add(record);
-            SaveState();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand(
+                "INSERT INTO AttendanceRecords (StudentId, DisciplineId, Date, Topic, Status) VALUES (@StudentId, @DisciplineId, @Date, @Topic, @Status)", conn);
+            cmd.Parameters.AddWithValue("@StudentId", record.StudentId);
+            cmd.Parameters.AddWithValue("@DisciplineId", record.DisciplineId);
+            cmd.Parameters.AddWithValue("@Date", record.Date);
+            cmd.Parameters.AddWithValue("@Topic", record.Topic);
+            cmd.Parameters.AddWithValue("@Status", record.Status);
+            cmd.ExecuteNonQuery();
         }
 
         public void SaveGradeWithDate(int studentId, int disciplineId, int value, DateTime date)
         {
-            var existingGrade = _memento.Grades.FirstOrDefault(g => g.StudentId == studentId && g.DisciplineId == disciplineId);
-            if (existingGrade != null)
-            {
-                existingGrade.Value = value;
-                existingGrade.Date = date;
-            }
-            else
-            {
-                _memento.Grades.Add(new Grade
-                {
-                    Id = _memento.Grades.Count > 0 ? _memento.Grades.Max(g => g.Id) + 1 : 1,
-                    StudentId = studentId,
-                    DisciplineId = disciplineId,
-                    Value = value,
-                    Date = date
-                });
-            }
-            SaveState();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand(
+                "IF EXISTS (SELECT 1 FROM Grades WHERE StudentId = @StudentId AND DisciplineId = @DisciplineId) " +
+                "UPDATE Grades SET Value = @Value, Date = @Date WHERE StudentId = @StudentId AND DisciplineId = @DisciplineId " +
+                "ELSE " +
+                "INSERT INTO Grades (StudentId, DisciplineId, Value, Date) VALUES (@StudentId, @DisciplineId, @Value, @Date)", conn);
+            cmd.Parameters.AddWithValue("@StudentId", studentId);
+            cmd.Parameters.AddWithValue("@DisciplineId", disciplineId);
+            cmd.Parameters.AddWithValue("@Value", value);
+            cmd.Parameters.AddWithValue("@Date", date);
+            cmd.ExecuteNonQuery();
         }
 
-        public void LoadStateFromFile(string filePath)
+        public string GetGroupName(int groupId)
         {
-            var loaded = DataMemento.LoadFromFile(filePath);
-            if (loaded != null) { _memento = loaded; SaveState(); }
-            else throw new Exception("Не удалось загрузить данные из файла.");
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("SELECT Name FROM Groups WHERE Id = @Id", conn);
+            cmd.Parameters.AddWithValue("@Id", groupId);
+            var res = cmd.ExecuteScalar();
+            return res?.ToString() ?? "Неизвестно";
         }
 
-        public void SaveState() => _memento.SaveToFile(_dataFilePath);
-        public void Save() => SaveState();
-
-        private void InitializeDefaultData()
+        public List<string> GetAllTeacherNames()
         {
-            _memento.Users.Add(new User { Login = "admin", Password = "0904", Role = "Администратор", GroupName = "" });
-
-            _memento.Groups.Add(new Group { Id = 1, Name = "3ПК1", Course = 3, Specialty = "Программирование в компьютерных системах", Curator = "Иванова А.П." });
-            _memento.Groups.Add(new Group { Id = 2, Name = "3ПК2", Course = 3, Specialty = "Программирование в компьютерных системах", Curator = "Петров С.И." });
-            _memento.Groups.Add(new Group { Id = 3, Name = "3СА1", Course = 3, Specialty = "Системное администрирование", Curator = "Сидорова Е.В." });
-            _memento.Groups.Add(new Group { Id = 4, Name = "3СА3", Course = 3, Specialty = "Системное администрирование", Curator = "Козлов Д.А." });
-            _memento.Groups.Add(new Group { Id = 5, Name = "3ВБ1", Course = 3, Specialty = "Веб-разработка", Curator = "Смирнов В.В." });
-            _memento.Groups.Add(new Group { Id = 6, Name = "3ВБ3", Course = 3, Specialty = "Веб-разработка", Curator = "Федоров А.А." });
-            _memento.Groups.Add(new Group { Id = 7, Name = "1ПК1", Course = 1, Specialty = "Программирование в компьютерных системах", Curator = "Николаева О.М." });
-            _memento.Groups.Add(new Group { Id = 8, Name = "1БУ1", Course = 1, Specialty = "Бухгалтерский учет", Curator = "Михайлова Т.Н." });
-            _memento.Groups.Add(new Group { Id = 9, Name = "2БД1", Course = 2, Specialty = "Банковское дело", Curator = "Кузнецов А.С." });
-
-            _memento.Disciplines.Add(new Discipline { Id = 1, Code = "ОП.01", Name = "Экономика организации", Category = "Общепрофессиональные", Teacher = "Иванова А.П.", Hours = 120, ControlType = "Экзамен" });
-            _memento.Disciplines.Add(new Discipline { Id = 2, Code = "ОП.02", Name = "Статистика", Category = "Общепрофессиональные", Teacher = "Петров С.И.", Hours = 90, ControlType = "Зачёт" });
-            _memento.Disciplines.Add(new Discipline { Id = 3, Code = "ОП.03", Name = "Менеджмент", Category = "Общепрофессиональные", Teacher = "Сидорова Е.В.", Hours = 108, ControlType = "Экзамен" });
-            _memento.Disciplines.Add(new Discipline { Id = 4, Code = "МДК.01.01", Name = "Разработка программных модулей", Category = "МДК", Teacher = "Козлов Д.А.", Hours = 250, ControlType = "Экзамен" });
-            _memento.Disciplines.Add(new Discipline { Id = 5, Code = "МДК.01.02", Name = "Системное программирование", Category = "МДК", Teacher = "Смирнов В.В.", Hours = 180, ControlType = "Зачёт" });
-            _memento.Disciplines.Add(new Discipline { Id = 6, Code = "МДК.03.01", Name = "Разработка мобильных приложений", Category = "МДК", Teacher = "Федоров А.А.", Hours = 160, ControlType = "Экзамен" });
-            _memento.Disciplines.Add(new Discipline { Id = 7, Code = "ЕН.01", Name = "Математика", Category = "Общеобразовательные", Teacher = "Николаева О.М.", Hours = 150, ControlType = "Экзамен" });
-            _memento.Disciplines.Add(new Discipline { Id = 8, Code = "ОГСЭ.01", Name = "Основы философии", Category = "Общеобразовательные", Teacher = "Михайлова Т.Н.", Hours = 48, ControlType = "Зачёт" });
-            _memento.Disciplines.Add(new Discipline { Id = 9, Code = "ОП.04", Name = "Базы данных", Category = "Общепрофессиональные", Teacher = "Кузнецов А.С.", Hours = 130, ControlType = "Экзамен" });
-            _memento.Disciplines.Add(new Discipline { Id = 10, Code = "ОП.05", Name = "ООП", Category = "Общепрофессиональные", Teacher = "Морозов Д.Д.", Hours = 110, ControlType = "Зачёт" });
-            _memento.Disciplines.Add(new Discipline { Id = 11, Code = "ЕН.02", Name = "Информатика", Category = "Общеобразовательные", Teacher = "Федоров А.А.", Hours = 140, ControlType = "Экзамен" });
-            _memento.Disciplines.Add(new Discipline { Id = 12, Code = "МДК.02.01", Name = "Web-технологии", Category = "МДК", Teacher = "Соколова Е.Ю.", Hours = 200, ControlType = "Экзамен" });
-            _memento.Disciplines.Add(new Discipline { Id = 13, Code = "ОГСЭ.02", Name = "История", Category = "Общеобразовательные", Teacher = "Васильев П.П.", Hours = 56, ControlType = "Зачёт" });
-            _memento.Disciplines.Add(new Discipline { Id = 14, Code = "МДК.04.01", Name = "Тестирование ПО", Category = "МДК", Teacher = "Дмитриев О.К.", Hours = 120, ControlType = "Экзамен" });
-
-            string[] lastNames = { "Иванов", "Петров", "Сидоров", "Смирнов", "Кузнецов", "Попов", "Васильев", "Соколов", "Михайлов", "Новиков", "Федоров", "Морозов", "Волков", "Алексеев", "Лебедев" };
-            string[] firstNames = { "Иван", "Петр", "Сидор", "Алексей", "Дмитрий", "Сергей", "Андрей", "Николай", "Михаил", "Владимир", "Егор", "Максим", "Артем", "Илья", "Кирилл" };
-            string[] patronymics = { "Иванович", "Петрович", "Сидорович", "Алексеевич", "Дмитриевич", "Сергеевич", "Андреевич", "Николаевич", "Михайлович", "Владимирович", "Егорович", "Максимович", "Артемович", "Ильич", "Кириллович" };
-
-            Random rnd = new Random();
-            int studentId = 1;
-
-            foreach (var group in _memento.Groups)
-            {
-                int baseYear = 2026 - (group.Course == 1 ? 16 : group.Course == 2 ? 17 : 18);
-
-                for (int i = 0; i < 15; i++)
-                {
-                    string phone = $"+7 (9{rnd.Next(10, 99)}) {rnd.Next(100, 999)}-{rnd.Next(10, 99)}-{rnd.Next(10, 99)}";
-                    string status = rnd.Next(0, 10) > 8 ? "Отчислен" : "Обучается";
-
-                    _memento.Students.Add(new Student
-                    {
-                        Id = studentId++,
-                        FullName = $"{lastNames[rnd.Next(lastNames.Length)]} {firstNames[rnd.Next(firstNames.Length)].Substring(0, 1)}.{patronymics[rnd.Next(patronymics.Length)].Substring(0, 1)}.",
-                        GroupId = group.Id,
-                        BirthDate = new DateTime(baseYear, rnd.Next(1, 13), rnd.Next(1, 29)),
-                        Contact = phone,
-                        Status = status
-                    });
-                }
-            }
+            var list = new List<string>();
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("SELECT DISTINCT Teacher FROM Disciplines WHERE Teacher IS NOT NULL", conn);
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+                list.Add(r.GetString(0));
+            return list;
         }
+
+        public User? CurrentUser { get; set; }
+
+        public void SaveState() { }
+        public void Save() { }
     }
 }

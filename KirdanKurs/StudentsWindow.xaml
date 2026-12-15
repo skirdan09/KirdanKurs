@@ -31,6 +31,13 @@
                     <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate, StringFormat=dd.MM.yyyy}" Width="120"/>
                     <DataGridTextColumn Header="Контакты" Binding="{Binding Contact}" Width="150"/>
                     <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                    <DataGridTemplateColumn x:Name="ActionsColumn" Header="Действия" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Удалить" Background="Transparent" Foreground="#8A2F41" BorderThickness="0" Cursor="Hand" Click="DeleteBtn_Click"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
         </Border>
