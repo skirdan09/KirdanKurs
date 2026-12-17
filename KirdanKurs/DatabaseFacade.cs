@@ -5,7 +5,7 @@ using Microsoft.Data.SqlClient;
 namespace AttendanceApp
 {
     /// <summary>
-    /// Работа с базой данных SQL Server.
+    /// Паттерн Фасад. Работа с базой данных SQL Server
     /// </summary>
     public class DatabaseFacade
     {
@@ -190,6 +190,46 @@ namespace AttendanceApp
             cmd.ExecuteNonQuery();
         }
 
+        public void AddDiscipline(Discipline discipline)
+        {
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand(
+                "INSERT INTO Disciplines (Code, Name, Category, Teacher, Hours, ControlType) OUTPUT INSERTED.Id VALUES (@Code, @Name, @Category, @Teacher, @Hours, @ControlType)", conn);
+            cmd.Parameters.AddWithValue("@Code", discipline.Code ?? "");
+            cmd.Parameters.AddWithValue("@Name", discipline.Name ?? "");
+            cmd.Parameters.AddWithValue("@Category", discipline.Category ?? "");
+            cmd.Parameters.AddWithValue("@Teacher", discipline.Teacher ?? "");
+            cmd.Parameters.AddWithValue("@Hours", discipline.Hours);
+            cmd.Parameters.AddWithValue("@ControlType", discipline.ControlType ?? "");
+            discipline.Id = (int)cmd.ExecuteScalar()!;
+        }
+
+        public void DeleteDiscipline(Discipline discipline)
+        {
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("DELETE FROM Disciplines WHERE Id = @Id", conn);
+            cmd.Parameters.AddWithValue("@Id", discipline.Id);
+            cmd.ExecuteNonQuery();
+        }
+
+        public void UpdateDiscipline(Discipline discipline)
+        {
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand(
+                "UPDATE Disciplines SET Code = @Code, Name = @Name, Category = @Category, Teacher = @Teacher, Hours = @Hours, ControlType = @ControlType WHERE Id = @Id", conn);
+            cmd.Parameters.AddWithValue("@Code", discipline.Code ?? "");
+            cmd.Parameters.AddWithValue("@Name", discipline.Name ?? "");
+            cmd.Parameters.AddWithValue("@Category", discipline.Category ?? "");
+            cmd.Parameters.AddWithValue("@Teacher", discipline.Teacher ?? "");
+            cmd.Parameters.AddWithValue("@Hours", discipline.Hours);
+            cmd.Parameters.AddWithValue("@ControlType", discipline.ControlType ?? "");
+            cmd.Parameters.AddWithValue("@Id", discipline.Id);
+            cmd.ExecuteNonQuery();
+        }
+
         public void AddAttendance(AttendanceRecord record)
         {
             using var conn = new SqlConnection(_connectionString);
@@ -240,6 +280,16 @@ namespace AttendanceApp
             while (r.Read())
                 list.Add(r.GetString(0));
             return list;
+        }
+
+        public void SaveUser(User user)
+        {
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = new SqlCommand("UPDATE Users SET Password = @Password WHERE Login = @Login", conn);
+            cmd.Parameters.AddWithValue("@Password", user.Password);
+            cmd.Parameters.AddWithValue("@Login", user.Login);
+            cmd.ExecuteNonQuery();
         }
 
         public User? CurrentUser { get; set; }
